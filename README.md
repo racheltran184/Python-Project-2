@@ -32,18 +32,6 @@ The leadership team wanted one read of five years of sales: *are we growing, whe
 
 ---
 
-## What changed when I checked the numbers
-
-| Question | Original result (Task 2) | Re-checked (Task 3) | Verdict |
-|---|---|---|---|
-| Is the business shrinking? | 99% fall from the 2020 peak | Flat: $244M to $257M a year; July to December is missing for 7 of 10 company codes | Changed |
-| Gross margin | 62% average | 42.6% to external customers, on lines with a real cost | Changed |
-| Projects against normal orders (Welch t-test) | Projects +13.7 points | 43.8% against 44.1%: no premium | Changed |
-| Metro against regional districts (Welch t-test) | 0.6 points apart, negligible | Regional 45.2%, metro 42.2% | Sharper |
-| LED against Traditional (Welch t-test) | LED 2.8 points lower | LED 40.0%, Traditional 42.6% | Holds |
-| What drives customer value? (OLS) | Order frequency, R² 0.81 | Spend rises about one-for-one with orders (R² 0.72 on orders alone) | Holds |
-| What drives unit price? (OLS) | Volume is the strongest discount, R² 0.56 | Highest-volume tenth sells at $6.34 a unit, lowest-volume tenth at $280 | Holds |
-
 ### Three blind spots in the extract
 
 1. **Half of every year is missing.** 98% of recorded sales fall in January to June, and 7 of the 10 company codes have no July to December lines at all. Annual totals are flat: $257M in 2020, then $249M, $244M, $244M and $246M. The "99% fall" compares May 2020, at $48M, with December 2024, at $0.4M, a month when only 3 company codes report; May 2024 sold $47M.
