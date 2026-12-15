@@ -1,0 +1,830 @@
+{
+ "checks": {
+  "invoices_with_more_than_one_year_pct": 90.7,
+  "expected_if_years_were_random_pct": 90.8,
+  "invoices_with_one_month_and_day_pct": 99.9
+ },
+ "ext_gm": 42.4,
+ "raw_gm": 66.0,
+ "internal_gm": 12.8,
+ "internal_share": 22.3,
+ "costed_share": 48.3,
+ "ext_sales_m": 943.5,
+ "season": [
+  {
+   "m": 1,
+   "share": 5.7
+  },
+  {
+   "m": 2,
+   "share": 8.3
+  },
+  {
+   "m": 3,
+   "share": 8.9
+  },
+  {
+   "m": 4,
+   "share": 8.3
+  },
+  {
+   "m": 5,
+   "share": 9.6
+  },
+  {
+   "m": 6,
+   "share": 8.9
+  },
+  {
+   "m": 7,
+   "share": 9.3
+  },
+  {
+   "m": 8,
+   "share": 9.3
+  },
+  {
+   "m": 9,
+   "share": 8.7
+  },
+  {
+   "m": 10,
+   "share": 8.5
+  },
+  {
+   "m": 11,
+   "share": 8.6
+  },
+  {
+   "m": 12,
+   "share": 5.8
+  }
+ ],
+ "classes": [
+  {
+   "k": "Class 14001",
+   "code": "14001",
+   "v": 42.7,
+   "share": 8.9
+  },
+  {
+   "k": "Roadway 01",
+   "code": "RWY01",
+   "v": 35.2,
+   "share": 7.4
+  },
+  {
+   "k": "Surface 04",
+   "code": "SUR04",
+   "v": 34.5,
+   "share": 4.6
+  },
+  {
+   "k": "Flood 03",
+   "code": "FLD03",
+   "v": 31.5,
+   "share": 4.4
+  },
+  {
+   "k": "Troffer 02",
+   "code": "TRO02",
+   "v": 38.5,
+   "share": 4.0
+  },
+  {
+   "k": "Downlight 01",
+   "code": "DLT01",
+   "v": 37.0,
+   "share": 4.0
+  },
+  {
+   "k": "Components 99",
+   "code": "COM99",
+   "v": 42.7,
+   "share": 3.9
+  },
+  {
+   "k": "Lamps 06",
+   "code": "LMP06",
+   "v": 49.6,
+   "share": 3.8
+  },
+  {
+   "k": "Surface 07",
+   "code": "SUR07",
+   "v": 50.1,
+   "share": 3.4
+  },
+  {
+   "k": "Downlight 02",
+   "code": "DLT02",
+   "v": 40.7,
+   "share": 3.3
+  }
+ ],
+ "low_five": {
+  "share": 24.4,
+  "gm": 35.2,
+  "roadway_02_gm": 47.5
+ },
+ "light": [
+  {
+   "k": "Accessories",
+   "gp_line": 385,
+   "gm": 44.6,
+   "line": 852,
+   "share": 18.0
+  },
+  {
+   "k": "LED",
+   "gp_line": 831,
+   "gm": 40.0,
+   "line": 2089,
+   "share": 12.1
+  },
+  {
+   "k": "Traditional",
+   "gp_line": 477,
+   "gm": 42.4,
+   "line": 1085,
+   "share": 69.9
+  }
+ ],
+ "led": {
+  "orders_with_accessories_pct": 22.5,
+  "median_with": 2143,
+  "median_without": 1383,
+  "trad_customers": 3556,
+  "never_led": 1508,
+  "never_led_share": 19.8
+ },
+ "channels": [
+  {
+   "k": "EDI (electronic reorder)",
+   "code": "EDI",
+   "v": 45.0,
+   "share": 4.3
+  },
+  {
+   "k": "Normal order",
+   "code": "NOR",
+   "v": 43.8,
+   "share": 68.4
+  },
+  {
+   "k": "Project order",
+   "code": "PRO",
+   "v": 43.7,
+   "share": 9.4
+  },
+  {
+   "k": "Project, site delivery",
+   "code": "PRD",
+   "v": 42.7,
+   "share": 10.8
+  },
+  {
+   "k": "Project, specialist brand",
+   "code": "PMO",
+   "v": 38.0,
+   "share": 4.6
+  }
+ ],
+ "credits": [
+  {
+   "k": "Goods returned",
+   "code": "CRR",
+   "v": 1.76
+  },
+  {
+   "k": "Price-only credit",
+   "code": "CRD",
+   "v": 1.37
+  },
+  {
+   "k": "Other credit types",
+   "code": "OTHER",
+   "v": 0.35
+  },
+  {
+   "k": "Project goods returned",
+   "code": "CPR",
+   "v": 0.22
+  },
+  {
+   "k": "Project price-only credit",
+   "code": "CRP",
+   "v": 0.05
+  }
+ ],
+ "credit_rate": 3.7,
+ "price_only_notes": {
+  "n": 12601,
+  "over_1000_n_pct": 9.8,
+  "over_1000_value_pct": 87.0
+ },
+ "freq": [
+  {
+   "q": 1,
+   "n": 756,
+   "share": 1.3,
+   "orders": 2,
+   "spend": 2136
+  },
+  {
+   "q": 2,
+   "n": 755,
+   "share": 3.3,
+   "orders": 8,
+   "spend": 8928
+  },
+  {
+   "q": 3,
+   "n": 755,
+   "share": 6.9,
+   "orders": 28,
+   "spend": 32921
+  },
+  {
+   "q": 4,
+   "n": 755,
+   "share": 15.3,
+   "orders": 71,
+   "spend": 118620
+  },
+  {
+   "q": 5,
+   "n": 755,
+   "share": 73.2,
+   "orders": 263,
+   "spend": 578069
+  }
+ ],
+ "freq_slope": 1.04,
+ "freq_r2": 0.73,
+ "price": [
+  {
+   "d": 1,
+   "p": 280.82,
+   "share": 0.6,
+   "gm": 38.8
+  },
+  {
+   "d": 2,
+   "p": 209.35,
+   "share": 0.7,
+   "gm": 40.1
+  },
+  {
+   "d": 3,
+   "p": 194.17,
+   "share": 1.0,
+   "gm": 37.5
+  },
+  {
+   "d": 4,
+   "p": 191.29,
+   "share": 1.6,
+   "gm": 45.5
+  },
+  {
+   "d": 5,
+   "p": 161.29,
+   "share": 2.5,
+   "gm": 44.7
+  },
+  {
+   "d": 6,
+   "p": 135.76,
+   "share": 3.7,
+   "gm": 44.4
+  },
+  {
+   "d": 7,
+   "p": 99.95,
+   "share": 5.9,
+   "gm": 43.3
+  },
+  {
+   "d": 8,
+   "p": 64.42,
+   "share": 10.0,
+   "gm": 44.2
+  },
+  {
+   "d": 9,
+   "p": 25.35,
+   "share": 17.4,
+   "gm": 42.9
+  },
+  {
+   "d": 10,
+   "p": 6.25,
+   "share": 56.6,
+   "gm": 41.9
+  }
+ ],
+ "price_per_doubling_pct": 26,
+ "districts": [
+  {
+   "k": "Sydney",
+   "share": 21.6,
+   "gm": 42.8,
+   "credit": 3.7
+  },
+  {
+   "k": "ACT/Riverina",
+   "share": 3.5,
+   "gm": 45.6,
+   "credit": 2.7
+  },
+  {
+   "k": "Melbourne",
+   "share": 20.2,
+   "gm": 41.0,
+   "credit": 4.8
+  },
+  {
+   "k": "Tasmania",
+   "share": 1.5,
+   "gm": 42.8,
+   "credit": 3.3
+  },
+  {
+   "k": "Brisbane",
+   "share": 18.2,
+   "gm": 42.0,
+   "credit": 3.6
+  },
+  {
+   "k": "Townsville",
+   "share": 3.8,
+   "gm": 45.2,
+   "credit": 2.8
+  },
+  {
+   "k": "Adelaide",
+   "share": 8.2,
+   "gm": 41.7,
+   "credit": 2.8
+  },
+  {
+   "k": "Darwin",
+   "share": 1.8,
+   "gm": 45.1,
+   "credit": 2.6
+  },
+  {
+   "k": "NZ specialist brand",
+   "share": 0.6,
+   "gm": 54.6,
+   "credit": 3.0
+  },
+  {
+   "k": "South Island NZ",
+   "share": 0.9,
+   "gm": 45.9,
+   "credit": 3.9
+  },
+  {
+   "k": "Central Region NZ",
+   "share": 0.7,
+   "gm": 46.7,
+   "credit": 6.1
+  },
+  {
+   "k": "Northern Region NZ",
+   "share": 2.8,
+   "gm": 39.9,
+   "credit": 8.9
+  },
+  {
+   "k": "Perth",
+   "share": 16.1,
+   "gm": 42.1,
+   "credit": 2.8
+  }
+ ],
+ "metro_regional": {
+  "all": [
+   42.0,
+   45.0
+  ],
+  "Traditional": [
+   42.1,
+   45.8
+  ],
+  "Accessories": [
+   44.0,
+   46.3
+  ],
+  "LED": [
+   39.5,
+   41.0
+  ]
+ },
+ "big_five_share": 84.4,
+ "usd": {
+  "lines": 271,
+  "lines_internal": 270
+ },
+ "trad_discontinuing_pct": 100.0,
+ "range": [
+  {
+   "k": "Core",
+   "n": 532,
+   "share": 50.0
+  },
+  {
+   "k": "Next",
+   "n": 2214,
+   "share": 30.0
+  },
+  {
+   "k": "Middle",
+   "n": 7995,
+   "share": 17.6
+  },
+  {
+   "k": "Bottom half",
+   "n": 10741,
+   "share": 2.4
+  }
+ ],
+ "roadway": {
+  "rwy01_to_utilityworks_pct": 77.9,
+  "rwy01_gm_utilityworks": 32.4,
+  "rwy01_gm_others": 47.1
+ },
+ "light_credit": {
+  "ACCESSORIES": 4.2,
+  "LED": 6.1,
+  "TRADITIONAL": 3.2
+ },
+ "chains": [
+  {
+   "k": "Metro Electrical",
+   "share": 23.1,
+   "gm": 44.1,
+   "mix_gm": 43.6
+  },
+  {
+   "k": "NextGen Electrical",
+   "share": 12.9,
+   "gm": 43.1,
+   "mix_gm": 43.6
+  },
+  {
+   "k": "UtilityWorks",
+   "share": 10.1,
+   "gm": 34.7,
+   "mix_gm": 35.9
+  },
+  {
+   "k": "Nationwide Lighting",
+   "share": 8.0,
+   "gm": 45.1,
+   "mix_gm": 44.7
+  },
+  {
+   "k": "BrightPower",
+   "share": 7.2,
+   "gm": 37.2,
+   "mix_gm": 36.0
+  },
+  {
+   "k": "ElectraCorp",
+   "share": 6.5,
+   "gm": 42.4,
+   "mix_gm": 42.9
+  },
+  {
+   "k": "General Suppliers",
+   "share": 4.8,
+   "gm": 40.9,
+   "mix_gm": 42.7
+  },
+  {
+   "k": "Aussie Energy",
+   "share": 4.6,
+   "gm": 47.0,
+   "mix_gm": 45.9
+  }
+ ],
+ "mix_margin_metro_regional": [
+  42.2,
+  44.3
+ ],
+ "concentration": {
+  "largest": 2.5,
+  "top10": 12.5,
+  "top5_chains": 61.3
+ },
+ "salespeople": {
+  "n": 251,
+  "top20_share": 52.1
+ },
+ "breadth": [
+  {
+   "k": "1-2",
+   "n": 916,
+   "spend": 3450
+  },
+  {
+   "k": "3-5",
+   "n": 906,
+   "spend": 15065
+  },
+  {
+   "k": "6-8",
+   "n": 588,
+   "spend": 42999
+  },
+  {
+   "k": "9-12",
+   "n": 741,
+   "spend": 153913
+  },
+  {
+   "k": "13+",
+   "n": 625,
+   "spend": 587598
+  }
+ ],
+ "areas_by_fifth": [
+  1,
+  3,
+  6,
+  9,
+  14
+ ],
+ "customer_model": {
+  "r2": 0.83,
+  "orders": 0.87,
+  "areas": 0.49,
+  "areas_ci": [
+   0.38,
+   0.59
+  ],
+  "n": 3664
+ },
+ "drivers": [
+  {
+   "k": "Accessories, not Traditional",
+   "b": 2.9,
+   "lo": 1.6,
+   "hi": 4.2
+  },
+  {
+   "k": "LED, not Traditional",
+   "b": -1.9,
+   "lo": -3.1,
+   "hi": -0.6
+  },
+  {
+   "k": "Project, not normal order",
+   "b": 2.2,
+   "lo": 0.9,
+   "hi": 3.5
+  },
+  {
+   "k": "EDI, not normal order",
+   "b": -0.3,
+   "lo": -1.2,
+   "hi": 0.6
+  },
+  {
+   "k": "Regional, not metro",
+   "b": 1.7,
+   "lo": 0.6,
+   "hi": 2.8
+  },
+  {
+   "k": "Each doubling of quantity",
+   "b": -1.9,
+   "lo": -2.1,
+   "hi": -1.6
+  },
+  {
+   "k": "Lamps, not surface lights",
+   "b": 7.4,
+   "lo": 6.0,
+   "hi": 8.9
+  },
+  {
+   "k": "Floodlights, not surface lights",
+   "b": -4.6,
+   "lo": -7.5,
+   "hi": -1.7
+  },
+  {
+   "k": "High bay, not surface lights",
+   "b": -9.8,
+   "lo": -11.7,
+   "hi": -8.0
+  }
+ ],
+ "drivers_r2": 0.18,
+ "drivers_n": 424905,
+ "order_size": [
+  {
+   "k": "Under $200",
+   "orders": 12.4,
+   "share": 0.4,
+   "gm": 54.2,
+   "gp": 57
+  },
+  {
+   "k": "$200-500",
+   "orders": 19.8,
+   "share": 2.5,
+   "gm": 53.1,
+   "gp": 193
+  },
+  {
+   "k": "$500-2,000",
+   "orders": 44.9,
+   "share": 15.1,
+   "gm": 50.5,
+   "gp": 498
+  },
+  {
+   "k": "$2,000-10,000",
+   "orders": 18.4,
+   "share": 25.8,
+   "gm": 44.6,
+   "gp": 1822
+  },
+  {
+   "k": "Over $10,000",
+   "orders": 4.5,
+   "share": 56.3,
+   "gm": 41.2,
+   "gp": 15447
+  }
+ ],
+ "discipline": {
+  "products": 2110,
+  "covers_pct": 43.9,
+  "lines_within_10_pct": 76.1,
+  "low_bulk_share": 14.9,
+  "low_small_share": 7.4,
+  "recoverable_per_100": 1.37
+ },
+ "below_cost_lines_pct": 0.15,
+ "credits_matching_a_sale_pct": 25.0,
+ "fulfil": {
+  "mapped_pct": 82.2,
+  "local_pct": 87.6,
+  "nsw_share_of_interstate": 84.6,
+  "states": [
+   {
+    "k": "NSW/ACT",
+    "local": 97.9,
+    "share": 20.9
+   },
+   {
+    "k": "NZ",
+    "local": 100.0,
+    "share": 6.3
+   },
+   {
+    "k": "QLD",
+    "local": 81.2,
+    "share": 22.9
+   },
+   {
+    "k": "SA/NT",
+    "local": 78.2,
+    "share": 10.1
+   },
+   {
+    "k": "TAS",
+    "local": 28.4,
+    "share": 1.5
+   },
+   {
+    "k": "VIC",
+    "local": 83.8,
+    "share": 20.1
+   },
+   {
+    "k": "WA",
+    "local": 94.1,
+    "share": 18.1
+   }
+  ]
+ },
+ "price_gap": [
+  {
+   "k": "Metro Electrical",
+   "gap": 2.4,
+   "covers": 53.3,
+   "gap_any_qty": 1.5,
+   "covers_any_qty": 74.3,
+   "share": 23.1
+  },
+  {
+   "k": "NextGen Electrical",
+   "gap": -5.4,
+   "covers": 49.1,
+   "gap_any_qty": -4.8,
+   "covers_any_qty": 73.2,
+   "share": 12.9
+  },
+  {
+   "k": "UtilityWorks",
+   "gap": -12.5,
+   "covers": 7.5,
+   "gap_any_qty": -26.1,
+   "covers_any_qty": 50.5,
+   "share": 10.1
+  },
+  {
+   "k": "Nationwide Lighting",
+   "gap": 2.2,
+   "covers": 43.9,
+   "gap_any_qty": 0.7,
+   "covers_any_qty": 64.2,
+   "share": 8.0
+  },
+  {
+   "k": "BrightPower",
+   "gap": 2.6,
+   "covers": 57.8,
+   "gap_any_qty": 3.0,
+   "covers_any_qty": 69.9,
+   "share": 7.2
+  },
+  {
+   "k": "ElectraCorp",
+   "gap": 0.3,
+   "covers": 53.2,
+   "gap_any_qty": 0.1,
+   "covers_any_qty": 74.7,
+   "share": 6.5
+  },
+  {
+   "k": "General Suppliers",
+   "gap": -8.6,
+   "covers": 30.1,
+   "gap_any_qty": -12.3,
+   "covers_any_qty": 54.5,
+   "share": 4.8
+  },
+  {
+   "k": "Aussie Energy",
+   "gap": 2.2,
+   "covers": 60.8,
+   "gap_any_qty": 2.8,
+   "covers_any_qty": 79.6,
+   "share": 4.6
+  },
+  {
+   "k": "EndUser Solutions",
+   "gap": -17.2,
+   "covers": 26.9,
+   "gap_any_qty": -15.7,
+   "covers_any_qty": 54.5,
+   "share": 4.1
+  }
+ ],
+ "regional_price_gap": 1.1,
+ "price_only_top10_customers_pct": 41.2,
+ "low_four": {
+  "share": 17.0,
+  "gm": 35.2
+ },
+ "value": [
+  {
+   "k": "Lift the next fifth of customers",
+   "a": "10% more orders",
+   "v": 0.65
+  },
+  {
+   "k": "Control price-only credits",
+   "a": "Half of those over $1,000 stopped",
+   "v": 0.6
+  },
+  {
+   "k": "Reprice or re-source four classes",
+   "a": "3 points more margin on them",
+   "v": 0.51
+  },
+  {
+   "k": "Sell LED to Traditional-only accounts",
+   "a": "LED adds 5% to their spend",
+   "v": 0.4
+  },
+  {
+   "k": "Renegotiate UtilityWorks",
+   "a": "3% higher prices, same volume",
+   "v": 0.3
+  },
+  {
+   "k": "Tighten off-list discounts",
+   "a": "Half recovered, on tested products only",
+   "v": 0.3
+  }
+ ]
+}
