@@ -120,4 +120,4 @@ Tasks 2 and 3 are optional and also read `dataset_cleaned.csv`.
 
 ## About
 
-Built on an anonymised ERP extract from a postgraduate business analytics group project; "LuminaTech" is not the company's real name. Figures are in AUD. The findings are patterns in past sales, not proof of cause, so each change should be tested before a full rollout.
+Built on an anonymised ERP extract from a postgraduate business analytics group project. Figures are in AUD. The findings are patterns in past sales, not proof of cause, so each change should be tested before a full rollout.
