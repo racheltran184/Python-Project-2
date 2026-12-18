@@ -4,11 +4,11 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>LuminaTech Sales Briefing · Python Analytics | Rachel Tran</title>
-  <meta name="description" content="Where a lighting supplier really makes its money: product, region, order-type and customer insights from 1.09 million ERP sales lines, with a 90-day plan. Python analytics by Rachel Tran."/>
+  <meta name="description" content="A board briefing built from 1.09 million ERP sales lines for an Australian and New Zealand lighting supplier: a Python pipeline that audits the data first, six findings, a 90-day plan by owner and a three-year strategy."/>
   <meta name="author" content="Rachel Tran"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:title" content="High volume isn't high profit"/>
-  <meta property="og:description" content="LuminaTech's biggest product lines, districts and order types are not its best earners. Fifteen insights and a 90-day plan, built in Python. By Rachel Tran."/>
+  <meta property="og:title" content="A steady business, misread by its own data"/>
+  <meta property="og:description" content="Five years of lighting sales, cleaned and checked in Python: the real margin, where growth sits, and a 90-day plan for the leadership team. By Rachel Tran."/>
   <meta property="og:url" content="https://racheltran184.github.io/Python-Project-2/"/>
   <meta name="twitter:card" content="summary"/>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d0d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ER%3C/text%3E%3C/svg%3E"/>
@@ -690,19 +690,6 @@
       .verdicts td:last-child { position: absolute; top: .9rem; right: .9rem; width: auto; padding: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .vz-b { transition: none; } }
-    /* ─── INSIGHT-FIRST LAYOUT ─── */
-    .part { display: flex; align-items: baseline; gap: 1.25rem; flex-wrap: wrap; border-top: 2px solid var(--black); padding: 1rem 0 2.5rem; margin-top: 1rem; }
-    .part span { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--viz-muted); }
-    .part p { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
-    
-    .so-what { font-size: .95rem; color: var(--black); border-top: none; border-left: 3px solid var(--black); padding: .2rem 0 .2rem 1.1rem; }
-    .data-table td { vertical-align: top; line-height: 1.6; }
-    .data-table td strong { color: var(--black); font-weight: 600; }
-    .answers { font-size: .95rem; }
-    .answers td:first-child { width: 25%; }
-    .answers td:last-child { color: var(--black); font-weight: 500; }
-    @media (max-width: 640px) { .trace { min-width: 620px; } .answers thead { display: none; } .answers tr { display: block; padding: .9rem 0; border-bottom: 1px solid var(--border); } .answers td, .answers td:first-child { display: block; width: auto; border: none; padding: .2rem 1rem; } }
-    .fine a { color: var(--black); }
   </style>
 </head>
 <body>
@@ -712,13 +699,11 @@
 <nav aria-label="Primary">
   <a href="https://racheltran.vercel.app/" class="nav-logo">Rachel Tran<span>← Portfolio</span></a>
   <ul class="nav-links">
-    <li><a href="#answer">Answer</a></li>
-    <li><a href="#products">Products</a></li>
-    <li><a href="#customers">Customers</a></li>
-    <li><a href="#markets">Markets</a></li>
-    <li><a href="#orders">Orders</a></li>
-    <li><a href="#actions">Plan</a></li>
-    <li><a href="#trust">Evidence</a></li>
+    <li><a href="#brief">Brief</a></li>
+    <li><a href="#build">Data check</a></li>
+    <li><a href="#findings">Findings</a></li>
+    <li><a href="#actions">90-day plan</a></li>
+    <li><a href="#strategy">Strategy</a></li>
   </ul>
   <div class="nav-right">
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode" id="themeToggle">
@@ -734,462 +719,393 @@
 <section id="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <p class="hero-eyebrow"><span></span>Business data analysis · Python</p>
-      <h1 class="hero-name long">High volume<br/><span class="italic">isn't high profit.</span></h1>
-      <p class="hero-sub"><strong>LuminaTech</strong>, a commercial lighting supplier in Australia and New Zealand, earns least on some of the things it sells most. I used 1.09 million sales lines to find <strong>where the profit is, where it leaks, and what to do in the next 90 days</strong>.</p>
+      <p class="hero-eyebrow"><span></span>Board briefing · Sales analytics</p>
+      <h1 class="hero-name long">A steady business,<br/><span class="italic">misread by its own data.</span></h1>
+      <p class="hero-sub">Five years of sales for <strong>LuminaTech</strong>, a commercial and industrial lighting supplier in Australia and New Zealand: <strong>1.09 million ERP lines</strong> cleaned, checked and turned into a 90-day plan and a three-year strategy for the leadership team.</p>
       <div class="hero-actions">
-        <a href="#answer" class="btn btn-dark">See the answer →</a>
+        <a href="#findings" class="btn btn-dark">See the findings →</a>
         <a href="#actions" class="btn btn-ghost">The 90-day plan</a>
       </div>
     </div>
     <div class="hero-right" aria-hidden="true">
-      <div class="hero-big-text">35%</div>
-      <p class="hero-big-cap">Margin on five of the ten biggest product classes, against 42% for the company</p>
+      <div class="hero-big-text">42.6%</div>
+      <p class="hero-big-cap">Real gross margin to external customers, not the 66% the raw file shows</p>
     </div>
   </div>
   <div class="kpi-strip" role="list">
-    <div class="kpi" role="listitem"><div class="kpi-val">70%</div><div class="kpi-label">Of sales are in products already marked as discontinuing</div></div>
-    <div class="kpi" role="listitem"><div class="kpi-val">73%</div><div class="kpi-label">Of sales come from the most frequent fifth of customers</div></div>
-    <div class="kpi" role="listitem"><div class="kpi-val">17%</div><div class="kpi-label">Less is paid by one buying group for the same products in similar quantities</div></div>
-    <div class="kpi" role="listitem"><div class="kpi-val">87%</div><div class="kpi-label">Of price-only credit value sits in one in ten credit notes</div></div>
+    <div class="kpi" role="listitem"><div class="kpi-val">$248M</div><div class="kpi-label">Sales a year, steady from 2020 to 2024</div></div>
+    <div class="kpi" role="listitem"><div class="kpi-val">70%</div><div class="kpi-label">Of external sales still from Traditional lighting</div></div>
+    <div class="kpi" role="listitem"><div class="kpi-val">73%</div><div class="kpi-label">Of external sales from the most frequent fifth of customers</div></div>
+    <div class="kpi" role="listitem"><div class="kpi-val">$8M</div><div class="kpi-label">A year credited back to external customers</div></div>
   </div>
 </section>
 
-<section id="answer" class="sec-off">
+<!-- ═══ 01 BRIEF ═══ -->
+<section id="brief" class="sec-off">
   <div class="container">
-    <div class="section-header reveal">
-      <p class="eyebrow">01 · The answer first</p>
-      <h2 class="heading">What I'd tell<br/><em>the leadership team.</em></h2>
-      <p class="lede">Stop steering by sales volume. Margin is being lost in <strong>a few products, two buying groups' prices and a small number of credit notes</strong>, and work on all three can start this quarter. The larger risk is slower: most sales come from a range that is being retired.</p>
+    <div class="brief-grid">
+      <aside class="brief-sticky reveal" aria-label="Project facts">
+        <div class="spec">
+          <div class="spec-title">Project facts</div>
+          <div class="spec-row"><span class="spec-k">Company</span><span class="spec-v"><strong>LuminaTech</strong> (anonymised): commercial and industrial lighting, sold across Australia and New Zealand</span></div>
+          <div class="spec-row"><span class="spec-k">Data</span><span class="spec-v"><strong>1,089,726 ERP sales lines</strong>, January 2020 to December 2024; NZD and USD converted to AUD at Reserve Bank of Australia monthly rates</span></div>
+          <div class="spec-row"><span class="spec-k">Scope</span><span class="spec-v">3,884 external customers, 13 sales districts, 10 company codes, around 25,000 products</span></div>
+          <div class="spec-row"><span class="spec-k">Methods</span><span class="spec-v">Python (pandas, NumPy, SciPy, statsmodels), rule-based imputation, Welch t-tests, OLS regression with HC3 robust errors</span></div>
+          <div class="spec-row"><span class="spec-k">Project</span><span class="spec-v">Postgraduate business analytics group project, re-checked line by line for this briefing</span></div>
+          <div class="spec-row"><span class="spec-k">Links</span><span class="spec-v"><a href="https://github.com/racheltran184/Python-Project-2/blob/main/Task%201%20Clean%20Data.ipynb" target="_blank" rel="noopener">Cleaning notebook ↗</a> &nbsp; <a href="https://github.com/racheltran184/Python-Project-2/blob/main/Task%202%20Data%20Analysis%20Workflow.ipynb" target="_blank" rel="noopener">Analysis notebook ↗</a> &nbsp; <a href="https://github.com/racheltran184/Python-Project-2/blob/main/Task%203%20Re-check%20Before%20the%20Board.ipynb" target="_blank" rel="noopener">Re-check notebook ↗</a></span></div>
+        </div>
+      </aside>
+      <div class="reveal">
+        <div class="section-header">
+          <p class="eyebrow">01 · The brief</p>
+          <h2 class="heading">Five questions from<br/><em>the leadership team.</em></h2>
+        </div>
+        <div class="prose">
+          <p>The leadership team wanted one read of five years of sales: <strong>are we growing, where is profit made, and where should effort go next?</strong> Each executive brought a sharper version of that question, and each one shaped what I measured.</p>
+        </div>
+        <h3 class="subhead">Who asked what</h3>
+        <table class="who">
+          <tr><th scope="row">CEO &amp; board</th><td>Is the business growing, and where is the revenue concentrated?</td></tr>
+          <tr><th scope="row">CFO</th><td>Can we trust the margins we manage the business by?</td></tr>
+          <tr><th scope="row">Sales director</th><td>Which customers and channels are worth the most, and how do we grow them?</td></tr>
+          <tr><th scope="row">Product director</th><td>How exposed is the range to the shift from Traditional to LED lighting?</td></tr>
+          <tr><th scope="row">Operations</th><td>Where does money leak between the order and the invoice?</td></tr>
+        </table>
+        <h3 class="subhead">What changed when I checked the numbers</h3>
+        <ul class="hard-list">
+          <li><span class="hl-k">Missing months</span><span>Every year, <strong>98% of recorded sales fall in January to June</strong>, and 7 of the 10 company codes have no July–December lines at all. The "99% collapse" a monthly chart suggests is a gap in the extract, not a fall in sales.</span></li>
+          <li><span class="hl-k">Placeholder costs</span><span>On <strong>52% of lines the cost equals the quantity</strong>, a $1.00 unit cost. The same products carry real costs on other lines, so these are placeholders, and they lift the raw margin to 66%.</span></li>
+          <li><span class="hl-k">Intercompany</span><span><strong>22% of the file is intercompany and head-office sales</strong> at a 12.8% margin. Mixed in with customers, it hides how the external business performs.</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="table-scroll reveal" tabindex="0" role="region" aria-label="Questions, answers and decisions">
-      <table class="data-table answers">
-        <thead><tr><th scope="col">Question</th><th scope="col">The answer</th><th scope="col">The decision</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Where is margin lost?</strong></td><td>Four low-margin product classes, two buying groups paying well under the usual price, and price-only credits worth $1.37 per $100 sold</td><td>Fix these before chasing new sales</td></tr>
-          <tr><td><strong>Which customers matter most?</strong></td><td>The 755 who order most often, with 73% of sales</td><td>Protect them, and lift the next 755</td></tr>
-          <tr><td><strong>Is LED worth pushing?</strong></td><td>Yes: $831 gross profit a line against $477, but its credits run almost double</td><td>Fix LED returns, then sell to 1,508 Traditional-only accounts</td></tr>
-          <tr><td><strong>Do some districts perform better?</strong></td><td>Regional ones earn 3 points more, mostly from what they sell</td><td>Copy their product mix, not their prices</td></tr>
-          <tr><td><strong>Are projects worth winning?</strong></td><td>They earn the same margin as normal orders, before extra service costs</td><td>Accept on cost to serve</td></tr>
-          <tr><td><strong>Where is effort wasted?</strong></td><td>32% of orders bring 2.9% of sales, and half the products bring 2.4%</td><td>Move small orders online and cut the tail</td></tr>
-          <tr><td><strong>Is the business growing?</strong></td><td>This dataset can't say, because its year labels aren't real</td><td>Re-extract true dates before setting targets</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">Unless noted, figures cover external customers from January to June. Company average gross margin on this basis is 42.4%. <a href="#trust">See the evidence and limits</a>.</p>
   </div>
 </section>
 
-<section id="products">
+<!-- ═══ 02 DATA CHECK ═══ -->
+<section id="build">
   <div class="container">
     <div class="section-header reveal">
-      <p class="eyebrow">02 · Products</p>
-      <h2 class="heading">What should<br/><em>we be selling?</em></h2>
-      <p class="lede">The range leans on products that are ending, rewards volume over margin, and carries thousands of items that hardly sell.</p>
+      <p class="eyebrow">02 · How I built it</p>
+      <h2 class="heading">From 1.09M raw lines<br/><em>to numbers a CFO can sign.</em></h2>
+      <p class="lede">A reusable Python pipeline turns two raw ERP exports into one clean table, and <strong>an audit step tests the yardstick before any analysis</strong>, because the board acts on the numbers, not on the code.</p>
     </div>
-    
+    <div class="stage-grid reveal">
+      <div class="stage"><div class="stage-num">01</div><h3>Clean</h3><p class="stage-sub">Make every line readable.</p>
+        <ul class="tick-list"><li>Dates parsed from numbers to calendar dates</li><li>2,562 unusable lines dropped: 2,552 dated 29 February in a non-leap year, 4 undated, 6 mostly empty</li><li>Codes trimmed and standardised; "AUS" mapped to AUD</li><li>3 columns with no information dropped</li></ul></div>
+      <div class="stage"><div class="stage-num">02</div><h3>Impute</h3><p class="stage-sub">Fill gaps with business rules.</p>
+        <ul class="tick-list"><li>Product hierarchy and code-prefix rules first</li><li>Grouped and statistical fallbacks last</li><li><strong>Zero missing values</strong> left</li></ul></div>
+      <div class="stage"><div class="stage-num">03</div><h3>Validate</h3><p class="stage-sub">Check against the code book.</p>
+        <ul class="tick-list"><li>Codes tested against 8 code lists in the metadata file</li><li>43 lines with invalid codes removed</li><li><strong>1,087,121 lines</strong> kept</li></ul></div>
+      <div class="stage"><div class="stage-num">04</div><h3>Convert</h3><p class="stage-sub">One currency for every line.</p>
+        <ul class="tick-list"><li>NZD and USD to AUD at RBA monthly rates</li><li>Returns and credits kept, not trimmed</li><li>Skew handled with an arcsinh transform</li></ul></div>
+      <div class="stage"><div class="stage-num">05</div><h3>Audit</h3><p class="stage-sub">Test the yardstick.</p>
+        <ul class="tick-list"><li><strong>$1.00 placeholder costs</strong> on 52% of lines</li><li>July–December missing for 7 of 10 company codes</li><li>Intercompany split from customers</li></ul></div>
+    </div>
+
+    <div class="block reveal" style="margin-top:4.5rem">
+      <h3 class="subhead" style="margin-top:0">Blind spot 1: half of every year is missing</h3>
+      <figure class="viz" data-chart="months" aria-labelledby="t-months">
+        <div class="viz-head"><div><div class="viz-title" id="t-months">Recorded sales by month, January 2020 to December 2024</div><div class="viz-sub">AUD millions; the same shape repeats every year</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
+        <div class="viz-legend"><span><i class="sw sw-ink"></i>January–June: 8 to 10 company codes report</span><span><i class="sw sw-ctx"></i>July–December: only 3 of 10 report</span></div>
+        <div class="viz-plot"></div>
+        <div class="viz-table-wrap"></div>
+        <p class="viz-note">Annual totals are flat: $257M in 2020, then $249M, $244M, $244M and $246M. The "99% fall" compares May 2020 ($48M) with December 2024 ($0.4M), a month when only 3 company codes report. May 2024 sold $47M.</p>
+      </figure>
+    </div>
+
+    <div class="block split reveal">
+      <figure class="viz" data-chart="margins" aria-labelledby="t-margins">
+        <div class="viz-head"><div><div class="viz-title" id="t-margins">Gross margin, four ways</div><div class="viz-sub">Same five years of sales; only the yardstick changes</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
+        <div class="viz-legend"><span><i class="sw sw-ink"></i>The figure to manage by</span><span><i class="sw sw-ctx"></i>Misleading or partial views</span></div>
+        <div class="viz-plot"></div>
+        <div class="viz-table-wrap"></div>
+      </figure>
+      <div>
+        <h3 class="subhead" style="margin-top:0">Blind spots 2 and 3: costs and intercompany</h3>
+        <div class="prose">
+          <p>On <strong>52% of lines the recorded cost equals the quantity sold</strong>, which means a unit cost of exactly $1.00. Of the affected products sold on ten or more lines, 97% carry a real cost on their other lines (the most-ordered product costs $3.05 a unit and sells for $5.68), so these are placeholders, not cheap stock. Left in, they lift the margin to <strong>65.9%</strong>.</p>
+          <p>Taking them out gives 36.1%, but that figure still blends in <strong>intercompany and head-office sales</strong>, 22% of the file at a 12.8% margin. On external customers alone, gross margin is <strong>42.6%</strong>, and that is the number every finding below uses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 FINDINGS ═══ -->
+<section id="findings" class="sec-off">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">03 · What the data says</p>
+      <h2 class="heading">Six findings for<br/><em>the leadership team.</em></h2>
+    </div>
+    <div class="method-note reveal">
+      <div><h3>Margin basis</h3>External customers only, on lines with a recorded cost. Intercompany and head-office sales are excluded throughout.</div>
+      <div><h3>Money</h3>AUD. "A year" means the five-year average, 2020–2024, as recorded; second halves are under-reported for most company codes.</div>
+      <div><h3>Read with care</h3>Patterns are associations in historical sales, not proof of cause. Each one is a hypothesis the 90-day plan tests.</div>
+    </div>
+
+    <!-- F1 -->
     <article class="finding first">
       <div class="finding-text reveal">
         <div class="finding-num">01</div>
-        <h3>Seven in ten sales dollars <em>have an end date.</em></h3>
-        <p>Traditional lighting is <strong>70% of sales</strong>, and the company's own product list marks every Traditional item as discontinuing. LED, its replacement, is only 12%.</p><p>The outside clock is running too: countries have agreed to phase out fluorescent lighting by 2027 (<a href="https://www.clasp.ngo/updates/cop5-decision/" target="_blank" rel="noopener">CLASP, 2023</a>). Most of today's sales will need a replacement product.</p>
-        <div class="so-what"><b>Decision</b>Treat the move to LED as the main growth plan, with a replacement named for every major Traditional line and a target for how much of its revenue transfers.</div>
+        <h3>Sales are steady, <em>but the mix isn't moving.</em></h3>
+        <p>Recorded sales held between <strong>$244M and $257M a year</strong>, with about 3,450 active external customers each year. The mix barely changed: Traditional lighting is <strong>70% of external sales</strong>, accessories 18%, and LED <strong>11–12%</strong>. LED sales fell from $23.8M in 2020 to $21.7M in 2024.</p>
+        <p>That matters because regulation is moving faster than the mix. In 2023, parties to the Minamata Convention agreed to end the manufacture, import and export of fluorescent lamps for general lighting by 2027 (<a href="https://www.clasp.ngo/updates/cop5-decision/" target="_blank" rel="noopener">CLASP, 2023</a>). Every fluorescent line in the Traditional range now has an end date.</p>
+        <div class="so-what"><b>So what</b>Revenue is stable today, but 70% of it sits in Traditional lighting while LED stands still. The move to LED has to be planned and owned, because the current trend isn't delivering it.</div>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="families" aria-labelledby="t-families">
-          <div class="viz-head"><div><div class="viz-title" id="t-families">Share of sales by product family</div><div class="viz-sub">External customers</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>Marked as discontinuing</span><span><i class="sw sw-ctx"></i>Continuing range</span></div>
+      <div class="reveal">
+        <figure class="viz" data-chart="mix" aria-labelledby="t-mix">
+          <div class="viz-head"><div><div class="viz-title" id="t-mix">External sales by product family, each year</div><div class="viz-sub">Share of external sales; total sales at the end of each bar</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
+          <div class="viz-legend"><span><i class="sw sw-ink"></i>LED</span><span><i class="sw sw-mid"></i>Accessories</span><span><i class="sw sw-ctx"></i>Traditional</span></div>
           <div class="viz-plot"></div>
           <div class="viz-table-wrap"></div>
-          
-        </figure></div>
+        </figure>
+      </div>
     </article>
+
+    <!-- F2 -->
     <article class="finding">
       <div class="finding-text reveal">
         <div class="finding-num">02</div>
-        <h3>The biggest sellers <em>aren't the best earners.</em></h3>
-        <p>Five of the ten largest product classes carry 24% of sales at a <strong>35.2% margin</strong>, seven points under the company average.</p><p>Roadway 01 turns out to be a customer problem, not a product problem. UtilityWorks buys 78% of it at a 32.4% margin; everyone else pays enough to earn <strong>47.1%</strong>. The other four classes are low across many customers, so there the price or the supplier cost needs work.</p>
-        <div class="so-what"><b>Decision</b>Split the fix in two. Raise Roadway 01 in the UtilityWorks price talks, and review price and supplier cost on Surface 04, Flood 03, Troffer 02 and Downlight 01.</div>
+        <h3>Margin is made in the mix and the channel, <em>not in projects.</em></h3>
+        <p>Accessories earn the best margin of the three product families (<strong>44.9%</strong>) and LED the lowest (<strong>40.0%</strong>), so every dollar that moves from Traditional to LED today costs margin. Orders placed by <strong>EDI</strong>, the electronic reorder channel, earn <strong>45.1%</strong>, the best of any channel, yet carry only 4.2% of sales.</p>
+        <p>Project orders, once read as a 13.7-point premium, earn <strong>43.8%</strong> against 44.1% for normal orders once placeholder costs and intercompany sales are removed.</p>
+        <div class="so-what"><b>So what</b>Sell LED with accessories and controls rather than as a bare box, move routine reorders onto EDI, and judge projects on their cost to serve, not an assumed premium.</div>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="classes" aria-labelledby="t-classes">
-          <div class="viz-head"><div><div class="viz-title" id="t-classes">Gross margin of the ten largest product classes</div><div class="viz-sub">External customers; share of sales on the right</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>The five to fix</span><span><i class="sw sw-ctx sw-dot"></i>Other classes</span></div>
+      <div class="reveal">
+        <figure class="viz" data-chart="where" aria-labelledby="t-where">
+          <div class="viz-head"><div><div class="viz-title" id="t-where">Gross margin by product family and by order channel</div><div class="viz-sub">External customers, costed lines; share of external sales in grey</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
+          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>The levers: accessories and EDI</span><span><i class="sw sw-ctx sw-dot"></i>Others</span></div>
           <div class="viz-plot"></div>
           <div class="viz-table-wrap"></div>
-          
-        </figure></div>
+        </figure>
+      </div>
     </article>
+
+    <!-- F3 -->
     <article class="finding">
       <div class="finding-text reveal">
         <div class="finding-num">03</div>
-        <h3>LED margin is thinner, <em>but each LED sale earns more.</em></h3>
-        <p>LED earns 40.0% against 42.4% for Traditional, but its sales lines are nearly twice the size. Each one brings in <strong>$831 of gross profit against $477</strong>.</p><p>Two things hold it back. LED credits run at <strong>6.1% of sales</strong>, almost double Traditional's 3.2%. And 1,508 customers who bring a fifth of sales buy Traditional but have <strong>never bought LED</strong>.</p>
-        <div class="so-what"><b>Decision</b>Set LED targets in gross profit dollars, not margin percent. Find out why LED comes back before scaling it, then open with the 1,508 Traditional-only accounts.</div>
+        <h3>A fifth of customers <em>bring 73% of sales.</em></h3>
+        <p>Ranked by how often they order, the most frequent fifth of the 3,884 external customers place a median of <strong>58 orders a year</strong> and spend <strong>$116K</strong>. The least frequent fifth order less than once a year and spend $372. Across customers, spend rises about <strong>one-for-one with order frequency</strong>, and the top 10% of customers bring 64% of sales.</p>
+        <p>Each order from the two most frequent fifths averages about <strong>$2,640</strong>. At that value, 10% more orders from those 1,554 accounts would add roughly <strong>$18M a year</strong> in sales, an illustration rather than a forecast.</p>
+        <div class="so-what"><b>So what</b>Growth is in order frequency from customers already on the books. Protect the top fifth, and move the next fifth up with reorder prompts and EDI.</div>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="light" aria-labelledby="t-light">
-          <div class="viz-head"><div><div class="viz-title" id="t-light">Gross profit per sales line, by product family</div><div class="viz-sub">AUD, before credits; gross margin and average line value under each name</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>LED</span><span><i class="sw sw-ctx"></i>Other families</span></div>
+      <div class="reveal">
+        <figure class="viz" data-chart="freq" aria-labelledby="t-freq">
+          <div class="viz-head"><div><div class="viz-title" id="t-freq">Share of external sales by customer order frequency</div><div class="viz-sub">3,884 customers in five equal groups, from least to most frequent</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
           <div class="viz-plot"></div>
           <div class="viz-table-wrap"></div>
-          
-        </figure></div>
+        </figure>
+      </div>
     </article>
+
+    <!-- F4 -->
     <article class="finding">
       <div class="finding-text reveal">
         <div class="finding-num">04</div>
-        <h3>Half the range <em>barely sells.</em></h3>
-        <p>Just 2,746 of 21,482 products bring 80% of sales. The bottom half, <strong>10,741 products, brings 2.4%</strong>, and each still needs a code, a supplier and a price.</p><p>The slow sellers don't make up for it in margin. The slowest three tenths sell at a median of about $190 to $280 a unit but earn only <strong>37% to 40%</strong>. The high-volume core is also thin at 41.9%; the best margins sit in between.</p>
-        <div class="so-what"><b>Decision</b>Retire or make-to-order the slowest sellers unless a key account depends on them. Put a price floor on the high-volume core, where one point of margin is worth half a point to the company.</div>
+        <h3>Volume is sold <em>at commodity prices.</em></h3>
+        <p>Ranking products by units sold, the highest-volume tenth carries <strong>57% of external sales</strong> at a median <strong>$6.34 a unit</strong>. The lowest-volume tenth sells at a median <strong>$280</strong>. Across products, each doubling of volume comes with a unit price about 26% lower.</p>
+        <div class="so-what"><b>So what</b>The core of the business competes on price, so small leaks in discounts, freight and small orders move the P&amp;L. Specialised, low-volume lines are where pricing power sits; they need protecting, not discounting.</div>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="range" aria-labelledby="t-range">
-          <div class="viz-head"><div><div class="viz-title" id="t-range">Share of sales by product group</div><div class="viz-sub">21,482 products, ranked by sales</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>Bottom half of the range</span><span><i class="sw sw-ctx"></i>Other products</span></div>
+      <div class="reveal">
+        <figure class="viz" data-chart="price" aria-labelledby="t-price">
+          <div class="viz-head"><div><div class="viz-title" id="t-price">Median unit price by product volume</div><div class="viz-sub">Products in ten equal groups by units sold; share of external sales under each</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
           <div class="viz-plot"></div>
           <div class="viz-table-wrap"></div>
-          
-        </figure><figure class="viz" data-chart="price" aria-labelledby="t-price">
-          <div class="viz-head"><div><div class="viz-title" id="t-price">Gross margin by product sales volume</div><div class="viz-sub">Ten equal groups by units sold; share of sales on the right</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Below the company average</span><span><i class="sw sw-ctx sw-dot"></i>Above it</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
+        </figure>
+      </div>
     </article>
-  </div>
-</section>
 
-<section id="customers" class="sec-off">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="eyebrow">03 · Customers</p>
-      <h2 class="heading">Who creates the value,<br/><em>and who gets the discount?</em></h2>
-      <p class="lede">Value comes from customers who order often and buy widely. Discounts don't always follow it.</p>
-    </div>
-    
-    <article class="finding first">
+    <!-- F5 -->
+    <article class="finding">
       <div class="finding-text reveal">
         <div class="finding-num">05</div>
-        <h3>Order frequency, <em>not customer count,</em> drives value.</h3>
-        <p>The most frequent fifth of customers, 755 accounts, brings <strong>73% of sales</strong>. Spend rises about one-for-one with the number of orders.</p><p>The next fifth is the opening. These accounts already order regularly, but about a quarter as often. If they placed <strong>10% more orders</strong> at today's order size, sales would rise 1.5%.</p>
-        <div class="so-what"><b>Decision</b>Put retention ahead of acquisition. Give the top 755 accounts named owners, and test reorder incentives on the next 755.</div>
+        <h3>$8M a year <em>flows back as credits.</em></h3>
+        <p>Credit notes reverse <strong>4.0% of gross external sales</strong>, about $8.0M a year. Half is goods coming back ($4.0M). The part to act on first is <strong>$2.75M a year of price-only credits</strong>: refunds where no goods return, so every dollar comes straight off margin.</p>
+        <p>Credit rates vary more than margins do: <strong>Melbourne credits 4.7%</strong> of its sales, against 3.6–4.2% in Sydney, Brisbane and Perth, and the Northern Region of New Zealand 8.8%.</p>
+        <div class="so-what"><b>So what</b>Put price-only credits behind an approval threshold and a monthly review, and find out why Melbourne's and Northern NZ's goods come back.</div>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="freq" aria-labelledby="t-freq">
-          <div class="viz-head"><div><div class="viz-title" id="t-freq">Share of sales by customer order frequency</div><div class="viz-sub">3,776 external customers in five equal groups</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>Most frequent fifth</span><span><i class="sw sw-ctx"></i>Other customers</span></div>
+      <div class="reveal">
+        <figure class="viz" data-chart="credits" aria-labelledby="t-credits">
+          <div class="viz-head"><div><div class="viz-title" id="t-credits">Credits to external customers, by type</div><div class="viz-sub">AUD millions a year, 2020–2024 average</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
+          <div class="viz-legend"><span><i class="sw sw-ink"></i>No goods returned: straight margin</span><span><i class="sw sw-ctx"></i>Other credits</span></div>
           <div class="viz-plot"></div>
           <div class="viz-table-wrap"></div>
-          
-        </figure></div>
+        </figure>
+      </div>
     </article>
+
+    <!-- F6 -->
     <article class="finding">
       <div class="finding-text reveal">
         <div class="finding-num">06</div>
-        <h3>Customers who buy across the range <em>spend more per order.</em></h3>
-        <p>Comparing customers with the same number of orders, in the same district and buying group, one that buys from twice as many product categories spends about <strong>40% more</strong>.</p><p>The next fifth of customers buys from 9 categories; the top fifth buys from 14. That gap is a ready-made cross-sell list.</p>
-        <div class="so-what"><b>Decision</b>Give account managers a "missing categories" list for each customer in the second group. Start with accessories, the family with the best margin at 44.6%.</div>
+        <h3>Regions are closer <em>than they look.</em></h3>
+        <p>On costed lines, the four biggest districts sit within two points of each other: <strong>Sydney 43.0%, Perth 42.3%, Brisbane 42.2%, Melbourne 41.3%</strong>. Brisbane, once flagged for an urgent margin audit, sits in the middle of the pack. The four smaller Australian districts earn more, <strong>45.2% against 42.2%</strong> for the five largest, on far smaller sales.</p>
+        <div class="so-what"><b>So what</b>Geography isn't where margin is won or lost. Spend management attention on channel, credits and product mix, and copy what the regional districts do on price.</div>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="breadth" aria-labelledby="t-breadth">
-          <div class="viz-head"><div><div class="viz-title" id="t-breadth">Median customer spend by product categories bought</div><div class="viz-sub">AUD per customer in the data</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>13 or more categories</span><span><i class="sw sw-ctx"></i>Fewer categories</span></div>
+      <div class="reveal">
+        <figure class="viz" data-chart="districts" aria-labelledby="t-districts">
+          <div class="viz-head"><div><div class="viz-title" id="t-districts">Gross margin by district, top ten by sales</div><div class="viz-sub">External customers, costed lines; sales a year on the right</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
+          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Big four metros</span><span><i class="sw sw-ctx sw-dot"></i>Other districts</span></div>
           <div class="viz-plot"></div>
           <div class="viz-table-wrap"></div>
-          <p class="viz-note">Broad buyers also order more often, so the raw gap shown here is larger than the 40% like-for-like effect.</p>
-        </figure></div>
-    </article>
-    <article class="finding">
-      <div class="finding-text reveal">
-        <div class="finding-num">07</div>
-        <h3>The deepest discounts <em>don't go to the biggest customers.</em></h3>
-        <p>For the same products in similar quantities, EndUser Solutions pays <strong>17% less</strong> than other customers while bringing 4% of sales. Metro Electrical, the largest group at 23%, pays 2% more than others.</p><p>UtilityWorks also buys well below the usual price: 26% less on shared products, narrowing to about 12% at similar quantities. Five buying groups bring 61% of sales, so each group's pricing matters.</p>
-        <div class="so-what"><b>Decision</b>Renegotiate EndUser Solutions first, because its gap can't be explained by order size. Then reopen UtilityWorks, tying its price to committed volume.</div>
+        </figure>
       </div>
-      <div class="reveal"><figure class="viz" data-chart="pricegap" aria-labelledby="t-pricegap">
-          <div class="viz-head"><div><div class="viz-title" id="t-pricegap">Price paid against other customers, by buying group</div><div class="viz-sub">Same product, similar quantity; share of sales on the right</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Pays at least 5% less</span><span><i class="sw sw-ctx sw-dot"></i>In line or higher</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          <p class="viz-note">Comparable purchases cover 27% of EndUser Solutions' sales but only 7% of UtilityWorks', so treat the UtilityWorks figure as a guide.</p>
-        </figure></div>
     </article>
   </div>
 </section>
 
-<section id="markets">
+<!-- ═══ 04 ACTIONS ═══ -->
+<section id="actions">
   <div class="container">
     <div class="section-header reveal">
-      <p class="eyebrow">04 · Markets and supply</p>
-      <h2 class="heading">Where and when<br/><em>do we earn?</em></h2>
-      <p class="lede">Differences between places are smaller than they look once the product mix is allowed for.</p>
+      <p class="eyebrow">04 · The next 90 days</p>
+      <h2 class="heading">Fix the numbers,<br/><em>then work the levers.</em></h2>
+      <p class="lede">Each action has <strong>an owner, a reason from the data and one measure</strong> to track. Finance goes first, because every other decision depends on a margin the business can trust.</p>
     </div>
-    
-    <article class="finding first">
-      <div class="finding-text reveal">
-        <div class="finding-num">08</div>
-        <h3>Regional districts earn more <em>because of what they sell.</em></h3>
-        <p>The four smaller Australian districts earn <strong>45.0%</strong> against 42.0% for the five largest. It looks like better pricing, but on the same products their prices are only 1% higher. About two of the three points come from a richer product mix.</p><p><strong>Melbourne</strong> is the metro to watch, with the lowest margin (41.0%) and the highest credit rate (4.8%). Brisbane, at 42.0%, is in line.</p>
-        <div class="so-what"><b>Decision</b>Copy the regional product mix, not a regional price list. In Melbourne, start with credits.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="districts" aria-labelledby="t-districts">
-          <div class="viz-head"><div><div class="viz-title" id="t-districts">Gross margin by district, top ten by sales</div><div class="viz-sub">External customers; share of sales on the right</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Five largest districts</span><span><i class="sw sw-ctx sw-dot"></i>Smaller districts</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    </article>
-    <article class="finding">
-      <div class="finding-text reveal">
-        <div class="finding-num">09</div>
-        <h3>The year has one weak spot: <em>December and January.</em></h3>
-        <p>Both months run about <strong>35% below</strong> a normal month. The other ten are close to level, so there is a trough to plan around rather than a peak to build stock for.</p>
-        <div class="so-what"><b>Decision</b>Put stocktakes, system changes and leave into the trough, and agree supplier terms that cover two low-cash months.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="season" aria-labelledby="t-season">
-          <div class="viz-head"><div><div class="viz-title" id="t-season">Share of annual sales by calendar month</div><div class="viz-sub">All sales; an even year would be 8.3% a month</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>December and January</span><span><i class="sw sw-ctx"></i>Rest of the year</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          <p class="viz-note">Read from the monthly chart of the original full-file run.</p>
-        </figure></div>
-    </article>
-    <article class="finding">
-      <div class="finding-text reveal">
-        <div class="finding-num">10</div>
-        <h3>Local supply works, <em>with one shared back-up.</em></h3>
-        <p>Customers get <strong>88% of their supply</strong> from a warehouse in their own state. When it comes from interstate, 85% of it ships from New South Wales.</p><p>That makes the Sydney warehouses the safety net for everyone else. Western Australia is the most exposed in reverse: 94% local, with the longest road to any back-up.</p>
-        <div class="so-what"><b>Decision</b>Test what happens if a Sydney site closes for two weeks. Hold safety stock of the core 532 products in Perth.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="fulfil" aria-labelledby="t-fulfil">
-          <div class="viz-head"><div><div class="viz-title" id="t-fulfil">Share of supply from the customer's own state</div><div class="viz-sub">Sales with a known warehouse location, 82% of the total</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>Below half</span><span><i class="sw sw-ctx"></i>Mostly local</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    </article>
-  </div>
-</section>
+    <div class="tab-bar reveal" role="tablist" aria-label="Owners">
+      <button class="tab-btn" role="tab" id="tab-cfo" aria-controls="panel-cfo" aria-selected="true">CFO &amp; finance</button>
+      <button class="tab-btn" role="tab" id="tab-sales" aria-controls="panel-sales" aria-selected="false" tabindex="-1">Sales director</button>
+      <button class="tab-btn" role="tab" id="tab-product" aria-controls="panel-product" aria-selected="false" tabindex="-1">Product &amp; pricing</button>
+      <button class="tab-btn" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" tabindex="-1">Operations &amp; data</button>
+    </div>
 
-<section id="orders" class="sec-off">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="eyebrow">05 · Orders, pricing and credits</p>
-      <h2 class="heading">Which orders pay,<br/><em>and which leak?</em></h2>
-      <p class="lede">List pricing is mostly sound. The money escapes around it, in small orders, exceptions and credits.</p>
-    </div>
-    
-    <article class="finding first">
-      <div class="finding-text reveal">
-        <div class="finding-num">11</div>
-        <h3>A third of orders <em>bring 3% of sales.</em></h3>
-        <p>Orders under $500 make up <strong>32% of all orders but 2.9% of sales</strong>. Their margin looks healthy at over 50%, yet an order under $200 leaves $57 of gross profit to cover picking, freight and invoicing.</p><p>At the other end, 4.5% of orders are over $10,000 and bring 56% of sales at 41.2%. Those deserve a person's time; the small ones don't.</p>
-        <div class="so-what"><b>Decision</b>Move orders under $500 to online or EDI ordering, with a minimum order or a small-order fee. Use the time saved on quotes over $10,000.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="ordersize" aria-labelledby="t-ordersize">
-          <div class="viz-head"><div><div class="viz-title" id="t-ordersize">Gross margin by order size</div><div class="viz-sub">Share of sales on the right; share of orders under each name</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Orders under $500</span><span><i class="sw sw-ctx sw-dot"></i>Larger orders</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    </article>
-    <article class="finding">
-      <div class="finding-text reveal">
-        <div class="finding-num">12</div>
-        <h3>Projects earn the same margin, <em>but for harder work.</em></h3>
-        <p>Project orders earn <strong>43.7% against 43.8%</strong> for normal orders. Like for like they hold about two points more, but they lean towards bulk and lower-margin products, which cancels it out.</p><p>None of this counts quoting, design or site time, so the true project margin is likely lower. EDI's 45.0% also comes from its product mix; its real benefit is cheaper handling.</p>
-        <div class="so-what"><b>Decision</b>Accept projects on margin after cost to serve, not on size. Review the specialist-brand projects first, which earn 38.0%.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="channels" aria-labelledby="t-channels">
-          <div class="viz-head"><div><div class="viz-title" id="t-channels">Gross margin by order type</div><div class="viz-sub">External customers; share of sales on the right</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Project orders</span><span><i class="sw sw-ctx sw-dot"></i>Other order types</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    </article>
-    <article class="finding">
-      <div class="finding-text reveal">
-        <div class="finding-num">13</div>
-        <h3>Pricing is disciplined, <em>apart from small discounted lines.</em></h3>
-        <p>Three in four sales lines are within 10% of the product's usual price, and only 0.15% sell below cost. Most deep discounts go to bulk quantities, as they should.</p><p>The exception is <strong>7.4% of sales</strong> priced more than 10% under usual without a bulk quantity. Bringing them back to a 10% discount would recover up to $1.37 per $100 sold.</p>
-        <div class="so-what"><b>Decision</b>Let sales staff discount up to 10% freely. Beyond that, require either a bulk quantity or a manager's approval.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="discipline" aria-labelledby="t-discipline">
-          <div class="viz-head"><div><div class="viz-title" id="t-discipline">Where sales sit against the usual price</div><div class="viz-sub">Share of sales; 2,110 products with 30 or more sales lines, 44% of sales tested</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>Discounted without bulk</span><span><i class="sw sw-ctx"></i>Other sales</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    </article>
-    <article class="finding">
-      <div class="finding-text reveal">
-        <div class="finding-num">14</div>
-        <h3>One in ten credit notes <em>is 87% of the leak.</em></h3>
-        <p>Price-only credits, where no goods return, hand back <strong>$1.37 of every $100 sold</strong>. Notes over $1,000 are one in ten by number but 87% by value, and ten customers receive 41% of the total.</p><p>Another clue: a quarter of all credits by value exactly cancel an earlier sale. That pattern suggests wrong invoices being fixed, not unhappy customers.</p>
-        <div class="so-what"><b>Decision</b>Require sign-off on price-only credits above $1,000. Trace a sample of the exact cancellations back to the order, and fix the step that causes them.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="credits" aria-labelledby="t-credits">
-          <div class="viz-head"><div><div class="viz-title" id="t-credits">Credits given per $100 of sales, by type</div><div class="viz-sub">External customers</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>No goods returned</span><span><i class="sw sw-ctx"></i>Goods returned or other</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    </article>
-  </div>
-</section>
-
-<section id="drivers">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="eyebrow">06 · What drives margin</p>
-      <h2 class="heading">Holding everything else<br/><em>equal.</em></h2>
-      <p class="lede">Margins by product, district and order type overlap. A regression separates them, showing what each one adds on its own.</p>
-    </div>
-    
-    <article class="finding first">
-      <div class="finding-text reveal">
-        <div class="finding-num">15</div>
-        <h3>What you sell matters more <em>than where or how.</em></h3>
-        <p>Product type moves margin most. Lamps earn about 7 points more than surface lights and high bays 10 points less, all else equal. District and the main order types move it by about 2 points.</p><p>Quantity is the steady drain: each doubling of line quantity takes <strong>1.9 points</strong> off margin. Moving from 10 to 80 units costs nearly 6 points.</p><p>For customers, order count, range bought, district and buying group together explain <strong>83% of the difference in spend</strong>.</p>
-        <div class="so-what"><b>Decision</b>Set margin targets by product category first. Judge districts and order types only after allowing for what they sell.</div>
-      </div>
-      <div class="reveal"><figure class="viz" data-chart="drivers" aria-labelledby="t-drivers">
-          <div class="viz-head"><div><div class="viz-title" id="t-drivers">What moves gross margin, all else equal</div><div class="viz-sub">Percentage points, with 95% confidence ranges</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink sw-dot"></i>Raises margin</span><span><i class="sw sw-ctx sw-dot"></i>Lowers margin, or no clear effect</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          <p class="viz-note">Regression on 424,905 sales lines, weighted by sales, with errors grouped by customer. It explains 18% of line-to-line variation, so use it for direction, not to predict a single sale.</p>
-        </figure></div>
-    </article>
-  </div>
-</section>
-
-<section id="actions" class="sec-off">
-  <div class="container">
-    <div class="section-header reveal">
-      <p class="eyebrow">07 · Value and the 90-day plan</p>
-      <h2 class="heading">Six levers,<br/><em>twelve actions.</em></h2>
-      <p class="lede">Together the six levers could add about <strong>$2.80 of gross profit per $100 of sales</strong>, on top of $42.40 today. This is a scenario with stated assumptions, not a forecast, and some levers overlap.</p>
-    </div>
-    <div class="reveal" style="margin-bottom:3.5rem"><figure class="viz" data-chart="value" aria-labelledby="t-value">
-          <div class="viz-head"><div><div class="viz-title" id="t-value">Value at stake by lever</div><div class="viz-sub">Extra gross profit per $100 of sales; the assumption is under each name</div></div><button class="viz-btn" type="button" aria-pressed="false">Table</button></div>
-          <div class="viz-legend"><span><i class="sw sw-ink"></i>Better prices and controls</span><span><i class="sw sw-ctx"></i>Needs extra sales</span></div>
-          <div class="viz-plot"></div>
-          <div class="viz-table-wrap"></div>
-          
-        </figure></div>
-    <div class="tab-bar reveal" role="tablist" aria-label="Workstreams">
-      <button class="tab-btn" role="tab" id="tab-margin" aria-controls="panel-margin" aria-selected="true">Protect margin</button>
-      <button class="tab-btn" role="tab" id="tab-customer" aria-controls="panel-customer" aria-selected="false" tabindex="-1">Grow customers</button>
-      <button class="tab-btn" role="tab" id="tab-product" aria-controls="panel-product" aria-selected="false" tabindex="-1">Move the range</button>
-      <button class="tab-btn" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" tabindex="-1">Simplify and repair</button>
-      </div>
-    <div class="tab-panel reveal" role="tabpanel" id="panel-margin" aria-labelledby="tab-margin" tabindex="0">
-      <p class="panel-intro">The fastest money is already in the business. <strong>Owner: CFO, product and pricing.</strong></p>
+    <div class="tab-panel reveal" role="tabpanel" id="panel-cfo" aria-labelledby="tab-cfo" tabindex="0">
+      <p class="panel-intro">The business is managing by a margin that doesn't exist. <strong>Three fixes give the board a number it can sign.</strong></p>
       <div class="action-grid three">
-        <div class="action"><div class="action-top"><span class="action-num">01</span><h3>Approve price-only credits over $1,000</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Add a sign-off step and review the reasons monthly, by customer and salesperson.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>One in ten notes carries <strong>87% of the value</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Price-only credits per $100 of sales</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">01</span><h3>Restate margin on real costs</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Load standard costs for the lines carrying a $1.00 placeholder, and report margin only on costed lines until that's done.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>The raw file shows <strong>65.9%</strong>; costed lines to external customers show <strong>42.6%</strong>. Pricing and bonus decisions made on the higher number are made on a number that doesn't exist.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Share of sales lines with a valid cost</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">02</span><h3>Renegotiate two buying groups</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>EndUser Solutions first, then UtilityWorks, with price tied to committed volume.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>They pay <strong>17% and about 12% less</strong> for similar purchases.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Price gap against other customers</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">02</span><h3>Recover the missing half-years</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Re-extract July–December for the seven company codes with no second-half lines, then restate annual sales and seasonality.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>98% of recorded sales fall in January–June. If that's real, cash and staffing plans must follow it; if it isn't, <strong>every annual figure is understated</strong>.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Company codes reporting all 12 months</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">03</span><h3>Reprice or re-source four classes</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Compare price, discount and supplier cost on Surface 04, Flood 03, Troffer 02 and Downlight 01.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>They carry <strong>17% of sales at 35.2%</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Gross margin on the four classes</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">03</span><h3>Report customers apart from intercompany</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Split intercompany and head-office sales out of every customer KPI and margin report.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>They are <strong>22% of the file at a 12.8% margin</strong>; blended in, they drag the reported margin and hide how channels perform.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">External gross margin, monthly</span></div>
         </div></div>
-        </div>
+      </div>
     </div>
-    <div class="tab-panel" role="tabpanel" id="panel-customer" aria-labelledby="tab-customer" tabindex="0" hidden>
-      <p class="panel-intro">Growth sits with customers already on the books. <strong>Owner: Sales director, key accounts.</strong></p>
+
+    <div class="tab-panel" role="tabpanel" id="panel-sales" aria-labelledby="tab-sales" tabindex="0" hidden>
+      <p class="panel-intro">Growth sits with customers already on the books. <strong>Protect the most frequent, lift the next tier, and close the credit leak.</strong></p>
       <div class="action-grid three">
-        <div class="action"><div class="action-top"><span class="action-num">04</span><h3>Give the top 755 accounts an owner</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Hold quarterly reviews and flag any account whose usual gap between orders doubles.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>They bring <strong>73% of sales</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Orders per top account, per quarter</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">04</span><h3>Protect the top fifth</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Name an owner for each of the 777 most frequent accounts, hold quarterly reviews, and flag any account whose gap between orders doubles.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>They bring <strong>73% of external sales</strong>, and a lapse is invisible until month-end totals fall.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Orders per top-fifth account, per quarter</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">05</span><h3>Test a reorder incentive on the next 755</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Offer it to half the group and compare with the other half.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>They order <strong>about a quarter as often</strong> as the top group.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Orders per account, test against control</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">05</span><h3>Move the next fifth up</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Reorder reminders and EDI onboarding for the next 777 accounts, which order a median of 17 times a year.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>EDI orders earn <strong>45.1%</strong>, the best of any channel, but carry 4.2% of sales. 10% more orders from the top two fifths would add about <strong>$18M a year</strong> at today's order value.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">EDI share of external sales</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">06</span><h3>Cross-sell the missing categories</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Give each account manager a list of categories their accounts don't buy.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>Twice the categories goes with <strong>about 40% more spend</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Categories bought per account</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">06</span><h3>Put price-only credits behind approval</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Require sign-off above a set value, and review price-only credits monthly by salesperson and customer.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p><strong>$2.75M a year</strong> is credited with no goods returned, so it comes straight off margin.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Price-only credits per month</span></div>
         </div></div>
-        </div>
+      </div>
     </div>
+
     <div class="tab-panel" role="tabpanel" id="panel-product" aria-labelledby="tab-product" tabindex="0" hidden>
-      <p class="panel-intro">Replace Traditional before customers and rules do it for you. <strong>Owner: Product director, sales.</strong></p>
+      <p class="panel-intro">Two kinds of product need two kinds of pricing. <strong>Hold the line on the commodity core, and stop giving away the specialised tail.</strong></p>
       <div class="action-grid three">
-        <div class="action"><div class="action-top"><span class="action-num">07</span><h3>Open LED with Traditional-only accounts</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Make a retrofit offer to the largest of the 1,508 accounts first.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>They bring <strong>a fifth of sales</strong> with no LED.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Accounts placing a first LED order</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">07</span><h3>Set floors for the commodity core</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Floor prices, minimum order quantities and freight thresholds for the highest-volume tenth of products.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>It carries <strong>57% of external sales</strong> at a median $6.34 a unit, so every cent of discount is multiplied by volume.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Margin on the top-volume tenth</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">08</span><h3>Find out why LED comes back</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Log a reason for every LED credit for 90 days.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>LED credits are <strong>6.1% of sales against 3.2%</strong> for Traditional.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">LED credits as a share of sales</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">08</span><h3>Value-price the specialised tail</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Remove standard discounts from low-volume specialised lines and quote them on fit and application.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>The lowest-volume tenth sells at a median <strong>$280 a unit</strong>, against $6.34 for the highest-volume tenth; buyers of specialised lighting pay for the right product, not the cheapest.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Average discount on low-volume lines</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">09</span><h3>Cut the slow tail</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>List the bottom half of products, and retire or make-to-order those no key account needs.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>10,741 products bring <strong>2.4% of sales</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Active products; sales per product</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">09</span><h3>Sell LED as a solution, not a box</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Bundle LED with accessories and controls, and quote retrofits as projects with a cost-to-serve check.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>LED alone earns <strong>40.0%</strong>, the lowest family; accessories earn <strong>44.9%</strong>, the highest.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">LED margin and accessory attach rate</span></div>
         </div></div>
-        </div>
+      </div>
     </div>
+
     <div class="tab-panel" role="tabpanel" id="panel-ops" aria-labelledby="tab-ops" tabindex="0" hidden>
-      <p class="panel-intro">Free up time, and make the numbers safe to steer by. <strong>Owner: Operations, finance and data.</strong></p>
+      <p class="panel-intro">The three blind spots were invisible in standard reports. <strong>Make the checks routine, then chase the returns.</strong></p>
       <div class="action-grid three">
-        <div class="action"><div class="action-top"><span class="action-num">10</span><h3>Move small orders online</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Set a minimum order or fee, and take orders under $500 through a portal or EDI.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>They are <strong>32% of orders and 2.9% of sales</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Orders under $500 taken by staff</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">10</span><h3>Run the pipeline every month</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Schedule the cleaning pipeline monthly, with alerts for placeholder costs, missing months, impossible dates, invalid codes and unconverted currencies.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>One unchecked extract produced <strong>a 99% fall that never happened</strong>. The same checks catch the next one before it reaches the board.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Data checks passed each month</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">11</span><h3>Stress-test the Sydney hub</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Run a two-week closure scenario and set safety stock for the core products.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>It ships <strong>85% of interstate supply</strong>.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Core products with a second source</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">11</span><h3>Find out why goods come back</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>Add a return reason to every goods-return credit, starting with Melbourne and Northern NZ.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>Returns cost <strong>$4.0M a year</strong>. Melbourne credits 4.7% of its sales against 3.6–4.2% in the other big metros, and Northern NZ 8.8%.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Credit rate by district</span></div>
         </div></div>
-        <div class="action"><div class="action-top"><span class="action-num">12</span><h3>Re-extract the data properly</h3></div><div class="action-body">
-          <div class="ar"><span class="ar-k">Do</span><p>Pull true dates, all twelve months and real costs, and report intercompany sales apart.</p></div>
-          <div class="ar"><span class="ar-k">Why</span><p>Growth <strong>can't be measured</strong> until the years are real.</p></div>
-          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Lines with a valid date and cost</span></div>
+        <div class="action"><div class="action-top"><span class="action-num">12</span><h3>Plan the peak once the data is confirmed</h3></div><div class="action-body">
+          <div class="ar"><span class="ar-k">Do</span><p>If the January–June concentration proves real, set stock, staffing and cash plans around it.</p></div>
+          <div class="ar"><span class="ar-k">Why</span><p>A business that earns 98% of its sales in six months runs on <strong>very different working capital</strong> from one that sells evenly.</p></div>
+          <div class="ar ar-track"><span class="ar-k">Track</span><span class="kpi-chip">Fill rate in peak months</span></div>
         </div></div>
-        </div>
+      </div>
     </div>
-    
   </div>
 </section>
 
-<section id="strategy">
+<!-- ═══ 05 STRATEGY ═══ -->
+<section id="strategy" class="sec-off">
   <div class="container">
     <div class="section-header reveal">
-      <p class="eyebrow">08 · One to three years</p>
-      <h2 class="heading">From selling more<br/><em>to earning more.</em></h2>
-      
+      <p class="eyebrow">05 · Long-term strategy, 1–3 years</p>
+      <h2 class="heading">Manage by true margin,<br/><em>grow by frequency.</em></h2>
+      <p class="lede">The 90-day plan fixes the numbers and stops the leaks. The three-year plan uses them: <strong>a margin the board can manage by</strong>, <strong>growth from customers already on the books</strong>, and <strong>a range that moves before the regulators move it</strong>.</p>
     </div>
     <div class="roadmap reveal" role="table" aria-label="Three-horizon roadmap">
       <div class="rm-corner" role="columnheader">Track</div>
       <div class="rm-head" role="columnheader"><b>Now</b><span>0–6 months</span></div>
       <div class="rm-head" role="columnheader"><b>Next</b><span>6–18 months</span></div>
       <div class="rm-head" role="columnheader"><b>Later</b><span>18–36 months</span></div>
-      <div class="rm-track" role="rowheader"><h3>Earn more on what already sells</h3><p>CFO, product and pricing</p></div><div class="rm-cell" role="cell"><span class="rm-when">Now · 0–6 months</span><h4>Close the known gaps</h4><p>Credits, two buying groups' prices and four product classes.</p></div><div class="rm-cell" role="cell"><span class="rm-when">Next · 6–18 months</span><h4>Rank by profit</h4><p>Add freight, credits and service time, so accounts and products are ranked by <strong>what they earn</strong>.</p></div><div class="rm-cell" role="cell"><span class="rm-when">Later · 18–36 months</span><h4>Price by rule</h4><p>Refresh floors and volume tiers monthly from the same data.</p></div><div class="rm-track" role="rowheader"><h3>Grow by frequency and range</h3><p>Sales director, key accounts</p></div><div class="rm-cell" role="cell"><span class="rm-when">Now · 0–6 months</span><h4>Protect and test</h4><p>Owners for the top fifth; a controlled test for the next.</p></div><div class="rm-cell" role="cell"><span class="rm-when">Next · 6–18 months</span><h4>Scale what worked</h4><p>Roll out the incentive <strong>only if it beats the control group</strong>.</p></div><div class="rm-cell" role="cell"><span class="rm-when">Later · 18–36 months</span><h4>Grow share of spend</h4><p>Account plans that cover every category a customer needs.</p></div><div class="rm-track" role="rowheader"><h3>Replace Traditional on purpose</h3><p>Product director, CEO</p></div><div class="rm-cell" role="cell"><span class="rm-when">Now · 0–6 months</span><h4>Map the exposure</h4><p>Give each Traditional line an exit date and an LED replacement.</p></div><div class="rm-cell" role="cell"><span class="rm-when">Next · 6–18 months</span><h4>Sell retrofits</h4><p>Package LED with accessories; only 22% of LED orders include them today.</p></div><div class="rm-cell" role="cell"><span class="rm-when">Later · 18–36 months</span><h4>Run down by plan</h4><p>Exit Traditional as replacements take over, <strong>not when a rule forces it</strong>.</p></div>
+
+      <div class="rm-track" role="rowheader"><h3>Manage by true margin</h3><p>CFO, finance, data</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Now · 0–6 months</span><h4>One trusted margin</h4><p>Costed lines, all twelve months and external customers reported apart: <strong>a monthly margin pack the board signs off</strong>.</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Next · 6–18 months</span><h4>Cost to serve</h4><p>Add freight, credits and handling to each customer and product, so <strong>profit, not sales, ranks accounts</strong> and products.</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Later · 18–36 months</span><h4>Price from the data</h4><p>Price floors for the commodity core and value pricing for specialised lines, <strong>refreshed monthly</strong> from the same pipeline.</p></div>
+
+      <div class="rm-track" role="rowheader"><h3>Grow by frequency</h3><p>Sales director, key accounts</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Now · 0–6 months</span><h4>Protect the top fifth</h4><p>Named owners and quarterly reviews for the 777 accounts that bring <strong>73% of external sales</strong>, with an alert when ordering slows.</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Next · 6–18 months</span><h4>Make reordering effortless</h4><p>EDI and a reorder portal for the next tier, so routine orders move to <strong>the channel that earns 45.1%</strong>.</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Later · 18–36 months</span><h4>Grow share of wallet</h4><p>Account plans that add product families, starting with accessories, the <strong>highest-margin family at 44.9%</strong>.</p></div>
+
+      <div class="rm-track" role="rowheader"><h3>Move the range before the rules do</h3><p>Product director, CEO</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Now · 0–6 months</span><h4>Map the exposure</h4><p>Tag every Traditional product against the Minamata phase-out dates, with the fluorescent ban due by <strong>2027</strong>, and size the revenue at risk.</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Next · 6–18 months</span><h4>Lead with LED solutions</h4><p>Retrofit packages that pair LED with accessories and controls, sold to the installed base of <strong>Traditional customers first</strong>.</p></div>
+      <div class="rm-cell" role="cell"><span class="rm-when">Later · 18–36 months</span><h4>Grow LED share every year</h4><p>Lift LED's share of external sales from <strong>11% in 2024</strong>, with Traditional run down on a plan rather than by regulation.</p></div>
     </div>
-    <h3 class="subhead reveal" style="margin-top:3.5rem">What could go wrong</h3>
-    <div class="table-scroll reveal" tabindex="0" role="region" aria-label="Risks">
-      <table class="data-table trace">
-        <thead><tr><th scope="col">Risk</th><th scope="col">Why it matters</th><th scope="col">Early sign</th><th scope="col">Response</th></tr></thead>
-        <tbody><tr><td>Traditional declines faster than LED grows</td><td>70% of sales are in discontinuing products</td><td>Traditional orders fall with no LED order from the same account</td><td>Bring forward retrofit offers for the largest accounts</td></tr><tr><td>A major buying group leaves</td><td>Five groups bring 61% of sales</td><td>Fewer orders or fewer categories from one group</td><td>Executive contact for each group; renegotiate one at a time</td></tr><tr><td>Tougher pricing loses volume</td><td>A 3% rise on UtilityWorks is undone if about 8% of its volume leaves</td><td>Quote win rate drops after a price change</td><td>Test on a few products first, and keep volume-based tiers</td></tr><tr><td>Key sellers leave</td><td>20 of 251 salesperson codes handle 52% of sales</td><td>Accounts with one contact only</td><td>Second contact on every top-755 account</td></tr><tr><td>Sydney warehouse disruption</td><td>It ships 85% of interstate supply</td><td>Rising back-orders outside NSW</td><td>Second source for core products</td></tr></tbody>
-      </table>
+    <div class="measure-grid reveal">
+      <div class="measure"><span class="card-label">Business scorecard</span><ul><li>External gross margin on costed lines (today 42.6%)</li><li>Orders per top-two-fifths account, per quarter</li><li>LED share of external sales (today 11.3%)</li><li>Credits as a share of gross sales (today 4.0%)</li></ul></div>
+      <div class="measure"><span class="card-label">Data scorecard</span><ul><li>Share of sales lines with a valid cost (today 48%)</li><li>Company codes reporting all twelve months (today 3 of 10)</li><li>Intercompany separated in every customer report</li><li>Monthly pipeline checks passed</li></ul></div>
+    </div>
+
+    <h3 class="subhead reveal" style="margin-top:4rem">What I'd confirm before the board decides</h3>
+    <ul class="next-list reveal">
+      <li>Whether July–December is <strong>missing from the extract or genuinely quiet</strong>; finance can answer this in a day.</li>
+      <li>The <strong>standard cost</strong> for every product with a $1.00 placeholder, before any price change.</li>
+      <li>How <strong>intercompany prices</strong> are set, since 22% of the file moves at a 12.8% margin.</li>
+      <li>That patterns are <strong>associations, not causes</strong>: each lever is tested with a pilot and a comparison group.</li>
+    </ul>
+
+    <h3 class="subhead reveal" style="margin-top:3.5rem">How I take a messy extract to a board decision</h3>
+    <div class="lessons reveal">
+      <div class="lesson"><h3>Audit the yardstick first</h3><p>The "99% collapse" was a missing half-year. <strong>Checking what a number is made of</strong> comes before explaining why it moved.</p></div>
+      <div class="lesson"><h3>A margin is only as good as its cost</h3><p>Half the cost lines were placeholders. <strong>One check moved the margin from 66% to 43%</strong> and reversed the project finding.</p></div>
+      <div class="lesson"><h3>Separate customers from the company</h3><p>Intercompany sales are a fifth of the file. <strong>Customer decisions need customer numbers.</strong></p></div>
+      <div class="lesson"><h3>Every recommendation gets an owner</h3><p>Each action names who acts, why the data says so, and <strong>one measure that shows whether it worked</strong>.</p></div>
     </div>
   </div>
 </section>
@@ -1203,7 +1119,7 @@
           <p class="eyebrow">Get in touch</p>
           <h2 class="heading">Let's build something<br/><em>insightful.</em></h2>
         </div>
-        <p class="contact-intro">Open to data analyst, BI analyst and analytics engineer roles in Sydney. Happy to walk through the insights, the checks or the plan.</p>
+        <p class="contact-intro">Open to data analyst, BI analyst and analytics engineer roles in Sydney. Happy to walk through the pipeline, the checks or the plan.</p>
         <div class="contact-details">
           <div class="contact-row"><span class="contact-label">Email</span><span class="contact-val"><a href="mailto:rachel.hantran@gmail.com">rachel.hantran@gmail.com</a></span></div>
           <div class="contact-row"><span class="contact-label">GitHub</span><span class="contact-val"><a href="https://github.com/racheltran184" target="_blank" rel="noopener">github.com/racheltran184</a></span></div>
@@ -1230,11 +1146,15 @@
   <span>Data analyst · Sydney, Australia</span>
   <a href="#hero">Back to top ↑</a>
 </footer>
-<p class="disclaimer">Built on an anonymised ERP sales extract used in a postgraduate business analytics group project; "LuminaTech" is not the company's real name. Figures are in AUD. Recommendations are illustrative and would be tested before any rollout.</p>
+<p class="disclaimer">Built on an anonymised ERP sales extract used in a postgraduate business analytics group project; "LuminaTech" is not the company's real name. Figures are in AUD and re-computed from the raw files in the re-check notebook (Task 3) in the GitHub repository. Recommendations are illustrative and would be tested before any rollout.</p>
 
 <script>
-/* DATA: every plotted number, copied from website_figures.json (written by website_figures.py) */
-const DATA = {"checks":{"invoices_with_more_than_one_year_pct":90.7,"expected_if_years_were_random_pct":90.8,"invoices_with_one_month_and_day_pct":99.9},"ext_gm":42.4,"raw_gm":66.0,"internal_gm":12.8,"internal_share":22.3,"costed_share":48.3,"ext_sales_m":943.5,"season":[{"m":1,"share":5.7},{"m":2,"share":8.3},{"m":3,"share":8.9},{"m":4,"share":8.3},{"m":5,"share":9.6},{"m":6,"share":8.9},{"m":7,"share":9.3},{"m":8,"share":9.3},{"m":9,"share":8.7},{"m":10,"share":8.5},{"m":11,"share":8.6},{"m":12,"share":5.8}],"classes":[{"k":"Class 14001","code":"14001","v":42.7,"share":8.9},{"k":"Roadway 01","code":"RWY01","v":35.2,"share":7.4},{"k":"Surface 04","code":"SUR04","v":34.5,"share":4.6},{"k":"Flood 03","code":"FLD03","v":31.5,"share":4.4},{"k":"Troffer 02","code":"TRO02","v":38.5,"share":4.0},{"k":"Downlight 01","code":"DLT01","v":37.0,"share":4.0},{"k":"Components 99","code":"COM99","v":42.7,"share":3.9},{"k":"Lamps 06","code":"LMP06","v":49.6,"share":3.8},{"k":"Surface 07","code":"SUR07","v":50.1,"share":3.4},{"k":"Downlight 02","code":"DLT02","v":40.7,"share":3.3}],"low_five":{"share":24.4,"gm":35.2,"roadway_02_gm":47.5},"light":[{"k":"Accessories","gp_line":385,"gm":44.6,"line":852,"share":18.0},{"k":"LED","gp_line":831,"gm":40.0,"line":2089,"share":12.1},{"k":"Traditional","gp_line":477,"gm":42.4,"line":1085,"share":69.9}],"led":{"orders_with_accessories_pct":22.5,"median_with":2143,"median_without":1383,"trad_customers":3556,"never_led":1508,"never_led_share":19.8},"channels":[{"k":"EDI (electronic reorder)","code":"EDI","v":45.0,"share":4.3},{"k":"Normal order","code":"NOR","v":43.8,"share":68.4},{"k":"Project order","code":"PRO","v":43.7,"share":9.4},{"k":"Project, site delivery","code":"PRD","v":42.7,"share":10.8},{"k":"Project, specialist brand","code":"PMO","v":38.0,"share":4.6}],"credits":[{"k":"Goods returned","code":"CRR","v":1.76},{"k":"Price-only credit","code":"CRD","v":1.37},{"k":"Other credit types","code":"OTHER","v":0.35},{"k":"Project goods returned","code":"CPR","v":0.22},{"k":"Project price-only credit","code":"CRP","v":0.05}],"credit_rate":3.7,"price_only_notes":{"n":12601,"over_1000_n_pct":9.8,"over_1000_value_pct":87.0},"freq":[{"q":1,"n":756,"share":1.3,"orders":2,"spend":2136},{"q":2,"n":755,"share":3.3,"orders":8,"spend":8928},{"q":3,"n":755,"share":6.9,"orders":28,"spend":32921},{"q":4,"n":755,"share":15.3,"orders":71,"spend":118620},{"q":5,"n":755,"share":73.2,"orders":263,"spend":578069}],"freq_slope":1.04,"freq_r2":0.73,"price":[{"d":1,"p":280.82,"share":0.6,"gm":38.8},{"d":2,"p":209.35,"share":0.7,"gm":40.1},{"d":3,"p":194.17,"share":1.0,"gm":37.5},{"d":4,"p":191.29,"share":1.6,"gm":45.5},{"d":5,"p":161.29,"share":2.5,"gm":44.7},{"d":6,"p":135.76,"share":3.7,"gm":44.4},{"d":7,"p":99.95,"share":5.9,"gm":43.3},{"d":8,"p":64.42,"share":10.0,"gm":44.2},{"d":9,"p":25.35,"share":17.4,"gm":42.9},{"d":10,"p":6.25,"share":56.6,"gm":41.9}],"price_per_doubling_pct":26,"districts":[{"k":"Sydney","share":21.6,"gm":42.8,"credit":3.7},{"k":"ACT/Riverina","share":3.5,"gm":45.6,"credit":2.7},{"k":"Melbourne","share":20.2,"gm":41.0,"credit":4.8},{"k":"Tasmania","share":1.5,"gm":42.8,"credit":3.3},{"k":"Brisbane","share":18.2,"gm":42.0,"credit":3.6},{"k":"Townsville","share":3.8,"gm":45.2,"credit":2.8},{"k":"Adelaide","share":8.2,"gm":41.7,"credit":2.8},{"k":"Darwin","share":1.8,"gm":45.1,"credit":2.6},{"k":"NZ specialist brand","share":0.6,"gm":54.6,"credit":3.0},{"k":"South Island NZ","share":0.9,"gm":45.9,"credit":3.9},{"k":"Central Region NZ","share":0.7,"gm":46.7,"credit":6.1},{"k":"Northern Region NZ","share":2.8,"gm":39.9,"credit":8.9},{"k":"Perth","share":16.1,"gm":42.1,"credit":2.8}],"metro_regional":{"all":[42.0,45.0],"Traditional":[42.1,45.8],"Accessories":[44.0,46.3],"LED":[39.5,41.0]},"big_five_share":84.4,"usd":{"lines":271,"lines_internal":270},"trad_discontinuing_pct":100.0,"range":[{"k":"Core","n":532,"share":50.0},{"k":"Next","n":2214,"share":30.0},{"k":"Middle","n":7995,"share":17.6},{"k":"Bottom half","n":10741,"share":2.4}],"roadway":{"rwy01_to_utilityworks_pct":77.9,"rwy01_gm_utilityworks":32.4,"rwy01_gm_others":47.1},"light_credit":{"ACCESSORIES":4.2,"LED":6.1,"TRADITIONAL":3.2},"chains":[{"k":"Metro Electrical","share":23.1,"gm":44.1,"mix_gm":43.6},{"k":"NextGen Electrical","share":12.9,"gm":43.1,"mix_gm":43.6},{"k":"UtilityWorks","share":10.1,"gm":34.7,"mix_gm":35.9},{"k":"Nationwide Lighting","share":8.0,"gm":45.1,"mix_gm":44.7},{"k":"BrightPower","share":7.2,"gm":37.2,"mix_gm":36.0},{"k":"ElectraCorp","share":6.5,"gm":42.4,"mix_gm":42.9},{"k":"General Suppliers","share":4.8,"gm":40.9,"mix_gm":42.7},{"k":"Aussie Energy","share":4.6,"gm":47.0,"mix_gm":45.9}],"mix_margin_metro_regional":[42.2,44.3],"concentration":{"largest":2.5,"top10":12.5,"top5_chains":61.3},"salespeople":{"n":251,"top20_share":52.1},"breadth":[{"k":"1-2","n":916,"spend":3450},{"k":"3-5","n":906,"spend":15065},{"k":"6-8","n":588,"spend":42999},{"k":"9-12","n":741,"spend":153913},{"k":"13+","n":625,"spend":587598}],"areas_by_fifth":[1,3,6,9,14],"customer_model":{"r2":0.83,"orders":0.87,"areas":0.49,"areas_ci":[0.38,0.59],"n":3664},"drivers":[{"k":"Accessories, not Traditional","b":2.9,"lo":1.6,"hi":4.2},{"k":"LED, not Traditional","b":-1.9,"lo":-3.1,"hi":-0.6},{"k":"Project, not normal order","b":2.2,"lo":0.9,"hi":3.5},{"k":"EDI, not normal order","b":-0.3,"lo":-1.2,"hi":0.6},{"k":"Regional, not metro","b":1.7,"lo":0.6,"hi":2.8},{"k":"Each doubling of quantity","b":-1.9,"lo":-2.1,"hi":-1.6},{"k":"Lamps, not surface lights","b":7.4,"lo":6.0,"hi":8.9},{"k":"Floodlights, not surface lights","b":-4.6,"lo":-7.5,"hi":-1.7},{"k":"High bay, not surface lights","b":-9.8,"lo":-11.7,"hi":-8.0}],"drivers_r2":0.18,"drivers_n":424905,"order_size":[{"k":"Under $200","orders":12.4,"share":0.4,"gm":54.2,"gp":57},{"k":"$200-500","orders":19.8,"share":2.5,"gm":53.1,"gp":193},{"k":"$500-2,000","orders":44.9,"share":15.1,"gm":50.5,"gp":498},{"k":"$2,000-10,000","orders":18.4,"share":25.8,"gm":44.6,"gp":1822},{"k":"Over $10,000","orders":4.5,"share":56.3,"gm":41.2,"gp":15447}],"discipline":{"products":2110,"covers_pct":43.9,"lines_within_10_pct":76.1,"low_bulk_share":14.9,"low_small_share":7.4,"recoverable_per_100":1.37},"below_cost_lines_pct":0.15,"credits_matching_a_sale_pct":25.0,"fulfil":{"mapped_pct":82.2,"local_pct":87.6,"nsw_share_of_interstate":84.6,"states":[{"k":"NSW/ACT","local":97.9,"share":20.9},{"k":"NZ","local":100.0,"share":6.3},{"k":"QLD","local":81.2,"share":22.9},{"k":"SA/NT","local":78.2,"share":10.1},{"k":"TAS","local":28.4,"share":1.5},{"k":"VIC","local":83.8,"share":20.1},{"k":"WA","local":94.1,"share":18.1}]},"price_gap":[{"k":"Metro Electrical","gap":2.4,"covers":53.3,"gap_any_qty":1.5,"covers_any_qty":74.3,"share":23.1},{"k":"NextGen Electrical","gap":-5.4,"covers":49.1,"gap_any_qty":-4.8,"covers_any_qty":73.2,"share":12.9},{"k":"UtilityWorks","gap":-12.5,"covers":7.5,"gap_any_qty":-26.1,"covers_any_qty":50.5,"share":10.1},{"k":"Nationwide Lighting","gap":2.2,"covers":43.9,"gap_any_qty":0.7,"covers_any_qty":64.2,"share":8.0},{"k":"BrightPower","gap":2.6,"covers":57.8,"gap_any_qty":3.0,"covers_any_qty":69.9,"share":7.2},{"k":"ElectraCorp","gap":0.3,"covers":53.2,"gap_any_qty":0.1,"covers_any_qty":74.7,"share":6.5},{"k":"General Suppliers","gap":-8.6,"covers":30.1,"gap_any_qty":-12.3,"covers_any_qty":54.5,"share":4.8},{"k":"Aussie Energy","gap":2.2,"covers":60.8,"gap_any_qty":2.8,"covers_any_qty":79.6,"share":4.6},{"k":"EndUser Solutions","gap":-17.2,"covers":26.9,"gap_any_qty":-15.7,"covers_any_qty":54.5,"share":4.1}],"regional_price_gap":1.1,"price_only_top10_customers_pct":41.2,"low_four":{"share":17.0,"gm":35.2},"value":[{"k":"Lift the next fifth of customers","a":"10% more orders","v":0.65},{"k":"Control price-only credits","a":"Half of those over $1,000 stopped","v":0.6},{"k":"Reprice or re-source four classes","a":"3 points more margin on them","v":0.51},{"k":"Sell LED to Traditional-only accounts","a":"LED adds 5% to their spend","v":0.4},{"k":"Renegotiate UtilityWorks","a":"3% higher prices, same volume","v":0.3},{"k":"Tighten off-list discounts","a":"Half recovered, on tested products only","v":0.3}]};
+/* ════════════════════════════════════════════════════════════════════════
+   DATA — every plotted number, copied from briefing_figures.json, which the
+   Task 3 notebook writes from the cleaned ERP extract
+   (AUD; NZD and USD converted at RBA monthly rates; external customers unless noted)
+   ════════════════════════════════════════════════════════════════════════ */
+const DATA = {"monthly":[{"ym":"2020-01","v":31.06,"units":8},{"ym":"2020-02","v":44.19,"units":9},{"ym":"2020-03","v":43.27,"units":10},{"ym":"2020-04","v":40.55,"units":9},{"ym":"2020-05","v":48.12,"units":9},{"ym":"2020-06","v":44.33,"units":9},{"ym":"2020-07","v":1.03,"units":3},{"ym":"2020-08","v":1.05,"units":3},{"ym":"2020-09","v":0.74,"units":3},{"ym":"2020-10","v":0.9,"units":3},{"ym":"2020-11","v":0.82,"units":3},{"ym":"2020-12","v":0.52,"units":3},{"ym":"2021-01","v":26.62,"units":9},{"ym":"2021-02","v":40.74,"units":9},{"ym":"2021-03","v":45.54,"units":9},{"ym":"2021-04","v":39.95,"units":9},{"ym":"2021-05","v":47.48,"units":9},{"ym":"2021-06","v":43.96,"units":9},{"ym":"2021-07","v":0.99,"units":3},{"ym":"2021-08","v":0.97,"units":3},{"ym":"2021-09","v":0.78,"units":3},{"ym":"2021-10","v":0.89,"units":3},{"ym":"2021-11","v":0.8,"units":3},{"ym":"2021-12","v":0.6,"units":3},{"ym":"2022-01","v":26.53,"units":8},{"ym":"2022-02","v":38.25,"units":9},{"ym":"2022-03","v":43.93,"units":9},{"ym":"2022-04","v":41.11,"units":9},{"ym":"2022-05","v":46.69,"units":9},{"ym":"2022-06","v":41.94,"units":10},{"ym":"2022-07","v":1.27,"units":3},{"ym":"2022-08","v":0.87,"units":3},{"ym":"2022-09","v":0.72,"units":3},{"ym":"2022-10","v":0.76,"units":3},{"ym":"2022-11","v":0.84,"units":3},{"ym":"2022-12","v":0.59,"units":3},{"ym":"2023-01","v":26.22,"units":9},{"ym":"2023-02","v":39.29,"units":10},{"ym":"2023-03","v":43.5,"units":9},{"ym":"2023-04","v":40.95,"units":9},{"ym":"2023-05","v":46.01,"units":9},{"ym":"2023-06","v":43.54,"units":9},{"ym":"2023-07","v":0.84,"units":3},{"ym":"2023-08","v":0.87,"units":3},{"ym":"2023-09","v":0.7,"units":3},{"ym":"2023-10","v":0.86,"units":3},{"ym":"2023-11","v":0.75,"units":3},{"ym":"2023-12","v":0.43,"units":3},{"ym":"2024-01","v":28.87,"units":9},{"ym":"2024-02","v":40.78,"units":9},{"ym":"2024-03","v":42.15,"units":9},{"ym":"2024-04","v":39.21,"units":9},{"ym":"2024-05","v":47.07,"units":9},{"ym":"2024-06","v":43.0,"units":9},{"ym":"2024-07","v":0.98,"units":3},{"ym":"2024-08","v":0.82,"units":3},{"ym":"2024-09","v":0.89,"units":3},{"ym":"2024-10","v":0.87,"units":3},{"ym":"2024-11","v":0.88,"units":3},{"ym":"2024-12","v":0.44,"units":3}],"units_total":10,"years":[{"y":2020,"v":256.6,"h1":251.5},{"y":2021,"v":249.3,"h1":244.3},{"y":2022,"v":243.5,"h1":238.5},{"y":2023,"v":244.0,"h1":239.5},{"y":2024,"v":246.0,"h1":241.1}],"h1_share":98.0,"margins":[{"k":"Raw file, every line","v":65.9,"role":"ctx"},{"k":"Lines with a recorded cost","v":36.1,"role":"mid"},{"k":"External customers","v":42.6,"role":"ink"},{"k":"Intercompany and head office","v":12.8,"role":"ctx"}],"placeholder_rows":51.6,"ic_share":22.2,"mix":[{"y":2020,"trad":69.4,"acc":18.5,"led":12.1,"tot":196.9,"led_v":23.8},{"y":2021,"trad":70.9,"acc":17.4,"led":11.7,"tot":196.5,"led_v":23.0},{"y":2022,"trad":69.9,"acc":18.3,"led":11.9,"tot":187.9,"led_v":22.3},{"y":2023,"trad":69.8,"acc":17.9,"led":12.3,"tot":191.2,"led_v":23.5},{"y":2024,"trad":71.1,"acc":17.6,"led":11.3,"tot":192.2,"led_v":21.7}],"light_gm":[{"k":"Accessories","v":44.9,"share":17.9},{"k":"Traditional","v":42.6,"share":70.2},{"k":"LED","v":40.0,"share":11.8}],"channels":[{"k":"EDI (electronic reorder)","code":"EDI","v":45.1,"sales":40.8,"share":4.2},{"k":"Normal order","code":"NOR","v":44.1,"sales":665.5,"share":69.0},{"k":"Project order","code":"PRO","v":43.8,"sales":90.6,"share":9.4},{"k":"Project, site delivery","code":"PRD","v":42.7,"sales":103.2,"share":10.7}],"freq":[{"q":1,"n":777,"share":1.3,"med_year":372,"inv_year":0.4},{"q":2,"n":777,"share":3.5,"med_year":1611,"inv_year":1.8},{"q":3,"n":776,"share":6.7,"med_year":6135,"inv_year":6.4},{"q":4,"n":777,"share":15.6,"med_year":24251,"inv_year":16.8},{"q":5,"n":777,"share":72.9,"med_year":115808,"inv_year":57.6}],"customers_ext":3884,"top10_share":64.3,"freq_beta":1.04,"freq_r2":0.72,"top2_inv_year":67459,"top2_sales_year":177.9,"top2_per_invoice":2637,"price":[{"d":1,"p":280.0,"share":0.6},{"d":2,"p":211.32,"share":0.7},{"d":3,"p":195.0,"share":1.0},{"d":4,"p":192.79,"share":1.6},{"d":5,"p":161.52,"share":2.5},{"d":6,"p":137.54,"share":3.7},{"d":7,"p":101.72,"share":5.9},{"d":8,"p":64.73,"share":10.1},{"d":9,"p":24.77,"share":17.2},{"d":10,"p":6.34,"share":56.8}],"price_beta":-0.42,"credits":[{"k":"Goods returned","code":"CRR","v":4.01},{"k":"Price-only credit","code":"CRD","v":2.75},{"k":"Other credit types","code":"OTHER","v":0.78},{"k":"Project goods returned","code":"CPR","v":0.44}],"credits_year":8.0,"credit_rate":4.0,"price_only_year":2.75,"districts":[{"k":"Sydney","code":"200","sales":42.0,"gm":43.0,"credit":3.7},{"k":"Melbourne","code":"300","sales":39.1,"gm":41.3,"credit":4.7},{"k":"Brisbane","code":"400","sales":35.2,"gm":42.2,"credit":3.6},{"k":"Perth","code":"600","sales":30.8,"gm":42.3,"credit":4.2},{"k":"Adelaide","code":"500","sales":15.9,"gm":41.8,"credit":2.8},{"k":"Townsville","code":"410","sales":7.4,"gm":45.3,"credit":2.9},{"k":"ACT/Riverina","code":"210","sales":6.7,"gm":45.8,"credit":2.7},{"k":"Northern Region NZ","code":"540","sales":5.4,"gm":40.0,"credit":8.8},{"k":"Darwin","code":"510","sales":3.4,"gm":45.2,"credit":2.6},{"k":"Tasmania","code":"310","sales":2.9,"gm":43.0,"credit":3.3},{"k":"South Island NZ","code":"530","sales":1.8,"gm":46.0,"credit":3.9},{"k":"Central Region NZ","code":"535","sales":1.3,"gm":46.7,"credit":6.0},{"k":"NZ specialist brand","code":"520","sales":1.1,"gm":54.5,"credit":3.0}],"gm_metro":42.2,"gm_regional":45.2,"ext_sales_year":192.9,"sales_year":247.9,"credits_year_exact":7.98};
 
 /* ── Theme toggle (persists the choice) ── */
 (function () {
@@ -1475,36 +1395,132 @@ const DATA = {"checks":{"invoices_with_more_than_one_year_pct":90.7,"expected_if
     return { svg: s, x: x, top: top, bottom: top + rows.length * rowH, L: L, W: W, H: H, bars: bars, barH: barH, stacked: stacked };
   }
 
-  /* Share of annual sales by calendar month */
-  function season(fig, host) {
-    var rows = DATA.season, W = host.clientWidth, L = 40, R = 4, top = 24, plotH = W < 480 ? 170 : 200, H = top + plotH + 28;
-    var s = newSvg(host, W, H, 'Share of annual sales by calendar month: January ' + pc(rows[0].share) + ', December ' + pc(rows[11].share) + ', every other month above 8%');
-    var y = scale(0, 10, top + plotH, top);
-    [0, 5, 10].forEach(function (t) { line(s, L, y(t), W - R, y(t), t ? 'vz-grid' : 'vz-axis'); text(s, L - 8, y(t) + 4, t + '%', 'vz-t vz-t-muted', 'end'); });
-    var slot = (W - L - R) / 12, bw = Math.min(28, slot * 0.6);
-    rows.forEach(function (r, i) {
-      var c = L + slot * i + slot / 2, ink = i === 0 || i === 11, g = svgEl('g', { 'class': 'vz-mark' }, s);
-      svgEl('rect', { x: c - slot / 2, y: top, width: slot, height: plotH, 'class': 'vz-hit' }, g);
-      svgEl('path', { d: vbar(c - bw / 2, bw, y(0), y(r.share)), 'class': ink ? 'vz-ink' : 'vz-ctx' }, g);
-      bind(g, [pc(r.share) + ' of annual sales', MONTHS[i]]);
-      if (ink || slot > 34) text(s, i === 0 && slot < 30 ? c + bw / 2 : c, y(r.share) - 7, pc(r.share), ink ? 'vz-t vz-t-val' : 'vz-t vz-t-muted', i === 0 && slot < 30 ? 'end' : 'middle');
-      text(s, c, top + plotH + 18, MONTHS[i].slice(0, slot < 30 ? 1 : 3), ink ? 'vz-t vz-t-strong' : 'vz-t', 'middle');
+  /* ── 1. Recorded sales by month: the second half of every year is missing ── */
+  function months(fig, host) {
+    var rows = DATA.monthly, W = host.clientWidth, n = rows.length, narrow = W < 560;
+    var L = narrow ? 36 : 46, R = 4, top = 26, plotH = narrow ? 170 : 210, axisH = 40, H = top + plotH + axisH;
+    function mo(r) { return Number(r.ym.slice(5, 7)); }
+    var h1 = rows.filter(function (r) { return mo(r) <= 6; }).map(function (r) { return r.v; });
+    var h2 = rows.filter(function (r) { return mo(r) > 6; }).map(function (r) { return r.v; });
+    var s = newSvg(host, W, H, 'Recorded sales by month, January 2020 to December 2024: every January to June runs at ' + m0(Math.min.apply(null, h1)) + ' to ' + m0(Math.max.apply(null, h1)) + ' a month; every July to December is under ' + m1(Math.max.apply(null, h2)) + ', when only 3 of ' + DATA.units_total + ' company codes report');
+    var y = scale(0, 50, top + plotH, top);
+    (narrow ? [0, 25, 50] : [0, 10, 20, 30, 40, 50]).forEach(function (t) {
+      line(s, L, y(t), W - R, y(t), t === 0 ? 'vz-axis' : 'vz-grid');
+      text(s, L - 8, y(t) + 4, t === 0 ? '$0' : '$' + t + 'M', 'vz-t vz-t-muted', 'end');
     });
-    table(fig, ['Month', 'Share of annual sales'], rows.map(function (r, i) { return [MONTHS[i], pc(r.share)]; }), [1]);
+    var slot = (W - L - R) / n, bw = Math.max(1.5, Math.min(12, slot - 2));
+    function cx(i) { return L + slot * i + slot / 2; }
+    // year blocks: a divider, the year and its recorded total
+    DATA.years.forEach(function (yr) {
+      var i0 = -1;
+      rows.forEach(function (r, i) { if (i0 < 0 && r.ym === yr.y + '-01') i0 = i; });
+      if (i0 < 0) return;
+      if (i0 > 0) line(s, L + slot * i0, top, L + slot * i0, top + plotH + 34, 'vz-grid');
+      text(s, L + slot * (i0 + 6), top + plotH + 17, String(yr.y), 'vz-t vz-t-strong', 'middle');
+      text(s, L + slot * (i0 + 6), top + plotH + 32, m0(yr.v), 'vz-t vz-t-muted', 'middle');
+    });
+    var g = svgEl('g', { 'class': 'vz-cols' }, s);
+    var bars = rows.map(function (r, i) {
+      return svgEl('path', { d: vbar(cx(i) - bw / 2, bw, y(0), y(r.v)), 'class': (mo(r) <= 6 ? 'vz-ink' : 'vz-ctx') + ' vz-b' }, g);
+    });
+    // selective labels: the 2020 peak, the same month in 2024, and the last month
+    var iPeak = 0;
+    rows.forEach(function (r, i) { if (r.v > rows[iPeak].v) iPeak = i; });
+    var iMay = -1;
+    rows.forEach(function (r, i) { if (r.ym === '2024-05') iMay = i; });
+    var a1 = text(s, cx(iPeak) - bw / 2, y(rows[iPeak].v) - 8, monthName(rows[iPeak].ym) + ' · ' + m1(rows[iPeak].v), 'vz-t vz-t-val');
+    if (iMay > -1) {
+      var a2 = text(s, cx(iMay) + bw / 2, y(rows[iMay].v) - 8, monthName(rows[iMay].ym) + ' · ' + m1(rows[iMay].v), 'vz-t vz-t-val', 'end');
+      if (cx(iPeak) - bw / 2 + a1.getComputedTextLength() + 12 > cx(iMay) + bw / 2 - a2.getComputedTextLength()) {
+        a1.textContent = m1(rows[iPeak].v);
+        a2.textContent = m1(rows[iMay].v);
+      }
+    }
+    var last = rows[n - 1], room = slot * 6 - 6;
+    var a3 = text(s, cx(n - 1) + bw / 2, y(last.v) - 8, 'Dec ' + last.ym.slice(0, 4) + ' · ' + m1(last.v), 'vz-t vz-t-val', 'end');
+    if (a3.getComputedTextLength() > room) { a3.textContent = m1(last.v); if (a3.getComputedTextLength() > room) a3.remove(); }
+    // hover and keyboard: one tab stop, arrow keys walk the months
+    var hit = svgEl('g', {}, s);
+    svgEl('rect', { x: L, y: top, width: W - L - R, height: plotH, 'class': 'vz-hit-plot' }, hit);
+    function show(i, px, py) {
+      var r = rows[i];
+      g.classList.add('hl');
+      bars.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+      fill([m2(r.v), monthName(r.ym) + ' · ' + r.units + ' of ' + DATA.units_total + ' company codes reporting']);
+      if (px === undefined) { var b = s.getBoundingClientRect(); px = b.left + cx(i); py = b.top + y(r.v); }
+      place(px, py);
+    }
+    function clear() { g.classList.remove('hl'); bars.forEach(function (b) { b.classList.remove('on'); }); }
+    var setCur = rover(hit, 'Recorded sales by month, ' + m1(rows[0].v) + ' in ' + monthName(rows[0].ym) + ' to ' + m1(last.v) + ' in ' + monthName(last.ym) + '. Use the arrow keys to read each month.', n, function (i) { show(i); }, clear);
+    hit.addEventListener('pointermove', function (e) {
+      var b = s.getBoundingClientRect();
+      var i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - b.left - L) / slot)));
+      setCur(i); show(i, e.clientX, e.clientY);
+    });
+    hit.addEventListener('pointerleave', function () { clear(); hide(); });
+    table(fig, ['Month', 'Recorded sales (AUD)', 'Company codes reporting'], rows.map(function (r) { return [monthName(r.ym), m2(r.v), r.units + ' of ' + DATA.units_total]; }), [1, 2]);
   }
 
-  /* Gross profit per line by product family */
-  function light(fig, host) {
-    var rows = DATA.light.slice().sort(function (a, b) { return b.gp_line - a.gp_line; });
-    function d(v) { return '$' + int(v); }
+  /* ── 2. Gross margin, four ways ── */
+  var MARGIN_SUB = {
+    'Raw file, every line': '$1.00 placeholder costs left in',
+    'Lines with a recorded cost': 'Customers and intercompany mixed',
+    'External customers': (100 - DATA.ic_share).toFixed(0) + '% of sales, costed lines',
+    'Intercompany and head office': DATA.ic_share.toFixed(0) + '% of sales, costed lines'
+  };
+  function margins(fig, host) {
+    var rows = DATA.margins;
     hbars(host, {
-      rows: rows, label: 'Gross profit per sales line: ' + rows.map(function (r) { return r.k + ' ' + d(r.gp_line); }).join(', '), barH: 18,
-      name: function (r) { return r.k; }, sub: function (r) { return pc(r.gm) + ' margin · ' + d(r.line) + ' a line'; },
-      val: function (r) { return r.gp_line; }, fmt: d, max: 900, ink: function (r) { return r.k === 'LED'; }, stackBelow: 420,
-      ticks: [0, 300, 600, 900], ticksNarrow: [0, 400, 800], tick: d,
-      tip: function (r) { return [d(r.gp_line) + ' gross profit a line', r.k + ' · ' + pc(r.share) + ' of sales']; }
+      rows: rows, label: 'Gross margin four ways: ' + rows.map(function (r) { return r.k.toLowerCase() + ' ' + pc(r.v); }).join(', '), barH: 14,
+      name: function (r) { return r.k; }, sub: function (r) { return MARGIN_SUB[r.k] || ''; },
+      val: function (r) { return r.v; }, fmt: function (v) { return pc(v); }, max: 70,
+      ink: function (r) { return r.role === 'ink'; }, stackBelow: 420,
+      ticks: [0, 20, 40, 60], ticksNarrow: [0, 30, 60],
+      tick: function (t) { return t + '%'; },
+      tip: function (r) { return [pc(r.v) + ' gross margin', r.k + ' · ' + (MARGIN_SUB[r.k] || '')]; }
     });
-    table(fig, ['Family', 'Gross profit a line', 'Average line value', 'Gross margin', 'Share of sales'], rows.map(function (r) { return [r.k, d(r.gp_line), d(r.line), pc(r.gm), pc(r.share)]; }), [1, 2, 3, 4]);
+    table(fig, ['View', 'What it includes', 'Gross margin'], rows.map(function (r) { return [r.k, MARGIN_SUB[r.k] || '', pc(r.v)]; }), [2]);
+  }
+
+  /* ── 3. Product mix by year (100% stacked, segments labelled) ── */
+  function mix(fig, host) {
+    var rows = DATA.mix, W = host.clientWidth;
+    var parts = [
+      { key: 'led', name: 'LED', cls: 'vz-ink', inCls: 'vz-in-ink' },
+      { key: 'acc', name: 'Accessories', cls: 'vz-mid', inCls: 'vz-in-ink' },
+      { key: 'trad', name: 'Traditional', cls: 'vz-ctx', inCls: 'vz-in-ctx' }
+    ];
+    function rng(k) { var v = rows.map(function (r) { return r[k]; }); return pc(Math.min.apply(null, v)) + ' to ' + pc(Math.max.apply(null, v)); }
+    var s = newSvg(host, W, 10, 'Share of external sales by product family, 2020 to 2024: LED ' + rng('led') + ', accessories ' + rng('acc') + ' and Traditional ' + rng('trad') + ' every year');
+    var L = widest(s, rows.map(function (r) { return String(r.y); }), 'vz-t vz-t-strong') + 14;
+    var R = widest(s, rows.map(function (r) { return m0(r.tot); }), 'vz-t vz-t-muted') + 12;
+    var barH = 26, rowH = 40, top = 4, axisH = 24, gap = 2, H = top + rows.length * rowH + axisH;
+    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); s.setAttribute('height', H);
+    var x = scale(0, 100, L, W - R);
+    (W < 440 ? [0, 50, 100] : [0, 25, 50, 75, 100]).forEach(function (t) {
+      line(s, x(t), top, x(t), top + rows.length * rowH, 'vz-grid');
+      text(s, x(t), H - 5, t + '%', 'vz-t vz-t-muted', t === 0 ? 'start' : t === 100 ? 'end' : 'middle');
+    });
+    rows.forEach(function (r, i) {
+      var y = top + i * rowH + (rowH - barH) / 2, tot = r.led + r.acc + r.trad, acc = 0;
+      text(s, L - 10, y + barH / 2 + 4, String(r.y), 'vz-t vz-t-strong', 'end');
+      parts.forEach(function (p, j) {
+        var v = r[p.key], x0 = x(acc / tot * 100) + (j ? gap / 2 : 0);
+        acc += v;
+        var x1 = x(acc / tot * 100) - (j < parts.length - 1 ? gap / 2 : 0), end = j === parts.length - 1;
+        var g = svgEl('g', { 'class': 'vz-mark' }, s);
+        svgEl('rect', { x: x0, y: y - 4, width: Math.max(1, x1 - x0), height: barH + 8, 'class': 'vz-hit' }, g);
+        svgEl('path', { d: end ? hbar(x0, x1, y, barH) : 'M' + x0 + ',' + y + 'H' + x1 + 'V' + (y + barH) + 'H' + x0 + 'Z', 'class': p.cls }, g);
+        var dollars = p.key === 'led' ? r.led_v : r.tot * v / 100;
+        bind(g, [pc(v) + ' of external sales', p.name + ' · ' + r.y + ' · ' + m1(dollars)]);
+        var t = text(s, x0 + 8, y + barH / 2 + 4, i === 0 ? p.name + ' ' + pc(v) : pc(v), p.inCls);
+        if (t.getComputedTextLength() + 14 > x1 - x0) { t.textContent = pc(v); if (t.getComputedTextLength() + 14 > x1 - x0) t.remove(); }
+      });
+      text(s, x(100) + 6, y + barH / 2 + 4, m0(r.tot), 'vz-t vz-t-muted');
+    });
+    table(fig, ['Year', 'LED', 'Accessories', 'Traditional', 'External sales (AUD)'], rows.map(function (r) {
+      return [String(r.y), pc(r.led), pc(r.acc), pc(r.trad), m1(r.tot)];
+    }), [1, 2, 3, 4]);
   }
 
   /* generic dot plot: one row per item, optional group headings and a right-hand column */
@@ -1575,37 +1591,32 @@ const DATA = {"checks":{"invoices_with_more_than_one_year_pct":90.7,"expected_if
     });
     return { svg: s, x: x };
   }
-  /* dot plots of gross margin, all against the company average */
-  function marginDots(fig, host, o) {
+  function extMargin() {
+    var m = DATA.margins.filter(function (r) { return r.role === 'ink'; })[0];
+    return m ? m.v : null;
+  }
+
+  /* ── 4. Where margin is made: product family and order channel ── */
+  function where(fig, host) {
+    var fam = DATA.light_gm.slice().sort(function (a, b) { return b.v - a.v; });
+    var ch = DATA.channels.slice().sort(function (a, b) { return b.v - a.v; });
+    function row(r, ink) {
+      return { name: r.k, sub: pc(r.share, 0) + ' of external sales', v: r.v, ink: ink, tip: [pc(r.v) + ' gross margin', r.k + ' · ' + pc(r.share) + ' of external sales'] };
+    }
+    var rows = [{ head: 'Product family' }].concat(
+      fam.map(function (r) { return row(r, r.k === 'Accessories'); }),
+      [{ head: 'Order channel' }],
+      ch.map(function (r) { return row(r, r.code === 'EDI'); })
+    );
+    var em = extMargin();
     dots(host, {
-      rows: o.rows.map(function (r) { return { name: r.name, sub: r.sub, v: r.gm, share: r.share, ink: r.ink, tip: [pc(r.gm) + ' gross margin', r.name + ' · ' + pc(r.share) + ' of sales' + (r.extra ? ' · ' + r.extra : '')] }; }),
-      min: o.min, max: o.max, ticks: o.ticks, ticksNarrow: [o.ticks[0], o.ticks[o.ticks.length - 1]],
-      tick: function (t) { return t + '%'; }, ref: { v: DATA.ext_gm, label: 'Average ' + pc(DATA.ext_gm) },
-      right: function (r) { return pc(r.share); }, rightHead: 'Share',
-      label: o.label + ': ' + o.rows.map(function (r) { return r.name + ' ' + pc(r.gm); }).join(', ')
+      rows: rows, min: 38, max: 48, ticks: [38, 40, 42, 44, 46, 48], ticksNarrow: [38, 43, 48],
+      tick: function (t) { return t + '%'; },
+      ref: em === null ? null : { v: em, label: 'All external customers: ' + pc(em) },
+      label: 'Gross margin by product family: ' + fam.map(function (r) { return r.k + ' ' + pc(r.v); }).join(', ') + '. By order channel: ' + ch.map(function (r) { return r.k + ' ' + pc(r.v); }).join(', ')
     });
-    table(fig, [o.head, 'Gross margin', 'Share of sales'].concat(o.extraHead || []), (o.all || o.rows).map(function (r) { return [r.name, pc(r.gm), pc(r.share)].concat(o.extraHead ? r.extraVal : []); }), [1, 2, 3]);
-  }
-  function classes(fig, host) {
-    var low = ['RWY01', 'SUR04', 'FLD03', 'TRO02', 'DLT01'];
-    marginDots(fig, host, { head: 'Product class', label: 'Gross margin of the ten largest product classes', min: 30, max: 52, ticks: [30, 35, 40, 45, 50],
-      rows: DATA.classes.map(function (r) { return { name: r.k, gm: r.v, share: r.share, ink: low.indexOf(r.code) > -1 }; }) });
-  }
-  function channels(fig, host) {
-    marginDots(fig, host, { head: 'Order type', label: 'Gross margin by order type', min: 36, max: 48, ticks: [36, 40, 44, 48],
-      rows: DATA.channels.map(function (r) { return { name: r.k, gm: r.v, share: r.share, ink: /^P/.test(r.code) }; }) });
-  }
-  function districts(fig, host) {
-    var big = ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide'];
-    var all = DATA.districts.slice().sort(function (a, b) { return b.share - a.share; }).map(function (r) {
-      return { name: r.k, gm: r.gm, share: r.share, ink: big.indexOf(r.k) > -1, extra: 'credits ' + pc(r.credit) + ' of sales', extraVal: [pc(r.credit)] }; });
-    marginDots(fig, host, { head: 'District', label: 'Gross margin by district', min: 38, max: 48, ticks: [38, 40, 42, 44, 46, 48], rows: all.slice(0, 10), all: all, extraHead: ['Credits, % of sales'] });
-  }
-  function price(fig, host) {
-    marginDots(fig, host, { head: 'Volume group', label: 'Gross margin by product sales volume, fastest sellers first', min: 36, max: 48, ticks: [36, 40, 44, 48], extraHead: ['Median unit price'],
-      rows: DATA.price.slice().reverse().map(function (r) {
-        var n = r.d === 10 ? 'Fastest-selling tenth' : r.d === 1 ? 'Slowest-selling tenth' : 'Tenth ' + (11 - r.d);
-        return { name: n, sub: 'Median ' + usd(r.p), gm: r.gm, share: r.share, ink: r.gm < DATA.ext_gm, extra: 'median ' + usd(r.p), extraVal: [usd(r.p)] }; }) });
+    table(fig, ['Group', 'Name', 'Gross margin', 'Share of external sales'],
+      fam.map(function (r) { return ['Product family', r.k, pc(r.v), pc(r.share)]; }).concat(ch.map(function (r) { return ['Order channel', r.k, pc(r.v), pc(r.share)]; })), [2, 3]);
   }
 
   /* ── 5. Share of external sales by customer order frequency (columns) ── */
@@ -1625,106 +1636,81 @@ const DATA = {"checks":{"invoices_with_more_than_one_year_pct":90.7,"expected_if
       var g = svgEl('g', { 'class': 'vz-mark' }, s);
       svgEl('rect', { x: c - slot / 2 + 2, y: top, width: slot - 4, height: plotH, 'class': 'vz-hit' }, g);
       svgEl('path', { d: vbar(c - bw / 2, bw, y(0), y(r.share)), 'class': ink ? 'vz-ink' : 'vz-ctx' }, g);
-      var o1 = String(r.orders);
-      bind(g, [pc(r.share) + ' of external sales', FIFTHS[i] + ' · ' + int(r.n) + ' customers', 'Median ' + o1 + ' orders and $' + int(r.spend)]);
+      var o1 = r.inv_year < 1 ? '<1' : String(Math.round(r.inv_year));
+      bind(g, [pc(r.share) + ' of external sales', FIFTHS[i] + ' · ' + int(r.n) + ' customers', 'Median ' + (r.inv_year < 1 ? 'under 1 order' : o1 + ' orders') + ' and $' + int(r.med_year) + ' a year']);
       if (i >= rows.length - 2) text(s, c, y(r.share) - 7, pc(r.share), ink ? 'vz-t vz-t-val' : 'vz-t vz-t-muted', 'middle');
-      text(s, c, top + plotH + 18, narrow ? o1 : o1 + ' orders', ink ? 'vz-t vz-t-strong' : 'vz-t', 'middle');
-      text(s, c, top + plotH + 33, k0(r.spend), 'vz-t vz-t-muted', 'middle');
+      text(s, c, top + plotH + 18, narrow ? o1 : o1 + (o1 === '<1' || o1 === '1' ? ' order' : ' orders'), ink ? 'vz-t vz-t-strong' : 'vz-t', 'middle');
+      text(s, c, top + plotH + 33, k0(r.med_year), 'vz-t vz-t-muted', 'middle');
     });
-    text(s, L, top + plotH + 54, narrow ? 'Median orders and spend →' : 'Median orders and spend per customer in the data, least to most frequent →', 'vz-t vz-t-muted');
-    table(fig, ['Customer group', 'Customers', 'Median orders', 'Median spend', 'Share of sales'], rows.map(function (r, i) {
-      return [FIFTHS[i], int(r.n), String(r.orders), '$' + int(r.spend), pc(r.share)];
+    text(s, L, top + plotH + 54, narrow ? 'Median orders and spend a year →' : 'Median orders and spend a year per customer, least to most frequent →', 'vz-t vz-t-muted');
+    table(fig, ['Customer group', 'Customers', 'Median orders a year', 'Median spend a year', 'Share of external sales'], rows.map(function (r, i) {
+      return [FIFTHS[i], int(r.n), r.inv_year.toFixed(1), '$' + int(r.med_year), pc(r.share)];
     }), [1, 2, 3, 4]);
   }
 
-  /* ── 7. Credits by type ── */
-  var CREDIT_SUB = { CRR: 'Stock comes back', CRD: 'No goods returned', CPR: 'Project stock comes back', OTHER: 'Such as damaged goods', CRP: 'No goods returned' };
-  function credits(fig, host) {
-    var rows = DATA.credits, tot = rows.reduce(function (a, r) { return a + r.v; }, 0);
-    hbars(host, {
-      rows: rows, label: 'Credits per $100 of sales: ' + rows.map(function (r) { return r.k + ' ' + usd(r.v); }).join(', '), barH: 14,
-      name: function (r) { return r.k; }, sub: function (r) { return CREDIT_SUB[r.code]; },
-      val: function (r) { return r.v; }, fmt: usd, max: 2.2, ink: function (r) { return r.code === 'CRD' || r.code === 'CRP'; }, stackBelow: 420,
-      ticks: [0, 0.5, 1, 1.5, 2], ticksNarrow: [0, 1, 2], tick: usd,
-      tip: function (r) { return [usd(r.v) + ' per $100 of sales', r.k + ' · ' + pc(r.v / tot * 100, 0) + ' of all credits']; }
+  /* ── 6. Median unit price by product volume (columns) ── */
+  function tenth(d) { return d === 1 ? 'Lowest-volume tenth' : d === 10 ? 'Highest-volume tenth' : 'Volume tenth ' + d + ' of 10'; }
+  function price(fig, host) {
+    var rows = DATA.price, W = host.clientWidth, narrow = W < 520, lo = rows[0], hi = rows[rows.length - 1];
+    var L = 44, R = 4, top = 24, plotH = narrow ? 170 : 200, axisH = 50, H = top + plotH + axisH;
+    var s = newSvg(host, W, H, 'Median unit price by product volume: ' + usd(lo.p) + ' for the lowest-volume tenth of products, ' + usd(hi.p) + ' for the highest-volume tenth, which carries ' + pc(hi.share) + ' of external sales');
+    var y = scale(0, 300, top + plotH, top);
+    [0, 100, 200, 300].forEach(function (t) {
+      line(s, L, y(t), W - R, y(t), t === 0 ? 'vz-axis' : 'vz-grid');
+      text(s, L - 8, y(t) + 4, '$' + t, 'vz-t vz-t-muted', 'end');
     });
-    table(fig, ['Credit type', 'What happens', 'Per $100 of sales', 'Share of credits'], rows.map(function (r) { return [r.k, CREDIT_SUB[r.code], usd(r.v), pc(r.v / tot * 100, 0)]; }), [2, 3]);
-  }
-
-
-  /* share-style horizontal bars */
-  function bars(fig, host, o) {
-    hbars(host, { rows: o.rows, label: o.label + ': ' + o.rows.map(function (r) { return r.k + ' ' + o.fmt(r.v); }).join(', '), barH: 16,
-      name: function (r) { return r.k; }, sub: o.rows[0].sub ? function (r) { return r.sub; } : null,
-      val: function (r) { return r.v; }, fmt: o.fmt, max: o.max, ink: function (r) { return r.ink; }, stackBelow: 440,
-      ticks: o.ticks, ticksNarrow: [o.ticks[0], o.ticks[o.ticks.length - 1]], tick: o.tick || o.fmt,
-      tip: function (r) { return [o.fmt(r.v) + ' ' + o.unit, r.k + (r.sub ? ' · ' + r.sub : '')]; } });
-    table(fig, [o.head, o.col].concat(o.subHead ? [o.subHead] : []), o.rows.map(function (r) { return [r.k, o.fmt(r.v)].concat(o.subHead ? [r.sub] : []); }), [1]);
-  }
-  function p0(v) { return v + '%'; }
-  function families(fig, host) {
-    bars(fig, host, { head: 'Family', col: 'Share of sales', label: 'Share of sales by product family', unit: 'of sales', fmt: pc, tick: p0, max: 80, ticks: [0, 20, 40, 60, 80],
-      rows: DATA.light.slice().sort(function (a, b) { return b.share - a.share; }).map(function (r) { return { k: r.k, v: r.share, ink: r.k === 'Traditional' }; }) });
-  }
-  function range(fig, host) {
-    var N = ['Top sellers', 'Next group', 'Middle group', 'Bottom half'];
-    bars(fig, host, { head: 'Product group', col: 'Share of sales', subHead: 'Products', label: 'Share of sales by product group', unit: 'of sales', fmt: pc, tick: p0, max: 60, ticks: [0, 20, 40, 60],
-      rows: DATA.range.map(function (r, i) { return { k: N[i], sub: int(r.n) + ' products', v: r.share, ink: i === 3 }; }) });
-  }
-  function breadth(fig, host) {
-    bars(fig, host, { head: 'Categories bought', col: 'Median spend', subHead: 'Customers', label: 'Median customer spend by categories bought', unit: 'median spend', fmt: k0, max: 650000, ticks: [0, 200000, 400000, 600000],
-      rows: DATA.breadth.map(function (r, i) { return { k: r.k.replace('-', '–').replace('13+', '13 or more') + ' categories', sub: int(r.n) + ' customers', v: r.spend, ink: i === 4 }; }) });
-  }
-  function fulfil(fig, host) {
-    bars(fig, host, { head: 'Customer state', col: 'From own state', subHead: 'Share of sales', label: 'Share of supply from own state', unit: 'from own state', fmt: pc, tick: p0, max: 100, ticks: [0, 25, 50, 75, 100],
-      rows: DATA.fulfil.states.slice().sort(function (a, b) { return b.local - a.local; }).map(function (r) { return { k: r.k, sub: pc(r.share) + ' of sales', v: r.local, ink: r.local < 50 }; }) });
-  }
-  function discipline(fig, host) {
-    var d = DATA.discipline, rest = 100 - d.low_bulk_share - d.low_small_share;
-    bars(fig, host, { head: 'Price position', col: 'Share of sales', label: 'Share of sales by price position', unit: 'of sales tested', fmt: pc, tick: p0, max: 90, ticks: [0, 30, 60, 90],
-      rows: [{ k: 'At or near usual price, or above', v: Math.round(rest * 10) / 10 }, { k: 'Over 10% below, in bulk', v: d.low_bulk_share }, { k: 'Over 10% below, not in bulk', v: d.low_small_share, ink: true }] });
-  }
-  function value(fig, host) {
-    var need = /^(Lift|Sell)/;
-    bars(fig, host, { head: 'Lever', col: 'Per $100 of sales', subHead: 'Assumption', label: 'Extra gross profit per $100 of sales', unit: 'per $100 of sales', fmt: usd, max: 0.8, ticks: [0, 0.2, 0.4, 0.6, 0.8],
-      rows: DATA.value.map(function (r) { return { k: r.k, sub: r.a, v: r.v, ink: !need.test(r.k) }; }) });
-  }
-  function ordersize(fig, host) {
-    marginDots(fig, host, { head: 'Order size', label: 'Gross margin by order size', min: 36, max: 60, ticks: [36, 42, 48, 54, 60], extraHead: ['Share of orders', 'Gross profit an order'],
-      rows: DATA.order_size.map(function (r, i) { return { name: r.k.replace('-', '–'), sub: pc(r.orders) + ' of orders', gm: r.gm, share: r.share, ink: i < 2, extra: '$' + int(r.gp) + ' gross profit an order', extraVal: [pc(r.orders), '$' + int(r.gp)] }; }) });
-  }
-  function pricegap(fig, host) {
-    var rows = DATA.price_gap.slice().sort(function (a, b) { return b.share - a.share; });
-    dots(host, { rows: rows.map(function (r) { return { name: r.k, v: r.gap, share: r.share, ink: r.gap <= -5, tip: [(r.gap > 0 ? '+' : '') + pc(r.gap) + ' against other customers', r.k + ' · compares ' + pc(r.covers, 0) + ' of its sales'] }; }),
-      min: -22, max: 8, ticks: [-20, -10, 0], ticksNarrow: [-20, 0], tick: function (t) { return t + '%'; }, ref: { v: 0, label: 'Same price' },
-      right: function (r) { return pc(r.share); }, rightHead: 'Share',
-      label: 'Price paid against other customers: ' + rows.map(function (r) { return r.k + ' ' + pc(r.gap); }).join(', ') });
-    table(fig, ['Buying group', 'Price against others', 'Sales compared', 'Share of sales'], rows.map(function (r) { return [r.k, pc(r.gap), pc(r.covers), pc(r.share)]; }), [1, 2, 3]);
-  }
-  /* regression effects with 95% ranges */
-  function drivers(fig, host) {
-    var rows = DATA.drivers.slice().sort(function (a, b) { return b.b - a.b; }), W = host.clientWidth;
-    function sg(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1); }
-    var s = newSvg(host, W, 10, 'Effect on gross margin in points: ' + rows.map(function (r) { return r.k + ' ' + sg(r.b); }).join(', '));
-    var lab = widest(s, rows.map(function (r) { return r.k; }), 'vz-t vz-t-strong') + 16, st = lab > W * 0.45, L = st ? 0 : lab, RW = 40;
-    var rowH = st ? 46 : 34, top = 8, bot = top + rows.length * rowH, H = bot + 24;
-    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); s.setAttribute('height', H);
-    var x = scale(-13, 10, L + 4, W - RW);
-    [-10, -5, 0, 5].forEach(function (t) { if (!st || t === 0) line(s, x(t), top, x(t), bot, t ? 'vz-grid' : 'vz-ref'); text(s, x(t), H - 5, t < 0 ? '−' + -t : String(t), 'vz-t vz-t-muted', 'middle'); });
-    rows.forEach(function (r, i) {
-      var y = top + i * rowH, cy = st ? y + 32 : y + rowH / 2, ink = r.lo > 0;
-      text(s, st ? 0 : L - 12, st ? y + 15 : cy + 4, r.k, (ink ? 'vz-t vz-t-strong' : 'vz-t') + ' vz-halo', st ? 'start' : 'end');
+    var slot = (W - L - R) / rows.length, bw = Math.min(24, Math.max(4, slot - 8)), all = slot >= 44;
+    rows.forEach(function (r) {
+      var i = r.d - 1, c = L + slot * i + slot / 2, ink = r.d === 10, end = r.d === 1 || r.d === 10;
       var g = svgEl('g', { 'class': 'vz-mark' }, s);
-      svgEl('rect', { x: x(r.lo) - 6, y: cy - 10, width: x(r.hi) - x(r.lo) + 12, height: 20, 'class': 'vz-hit' }, g);
-      line(g, x(r.lo), cy, x(r.hi), cy, ink ? 'vz-ci-ink' : 'vz-ci-ctx');
-      svgEl('circle', { cx: x(r.b), cy: cy, r: 5, 'class': ink ? 'vz-ink' : 'vz-ctx' }, g);
-      bind(g, [sg(r.b) + ' points', r.k, '95% range ' + sg(r.lo) + ' to ' + sg(r.hi)]);
-      text(s, W, cy + 4, sg(r.b), ink ? 'vz-t vz-t-val' : 'vz-t vz-t-muted', 'end');
+      svgEl('rect', { x: c - slot / 2, y: top, width: slot, height: plotH, 'class': 'vz-hit' }, g);
+      svgEl('path', { d: vbar(c - bw / 2, bw, y(0), y(r.p)), 'class': ink ? 'vz-ink' : 'vz-ctx' }, g);
+      bind(g, [usd(r.p) + ' median unit price', tenth(r.d) + ' · ' + pc(r.share) + ' of external sales']);
+      if (end) text(s, c, y(r.p) - 7, r.p >= 100 ? '$' + Math.round(r.p) : usd(r.p), ink ? 'vz-t vz-t-val' : 'vz-t vz-t-muted', 'middle');
+      if (all || end) text(s, c, top + plotH + 18, pc(r.share), ink ? 'vz-t vz-t-strong' : 'vz-t vz-t-muted', 'middle');
     });
-    table(fig, ['Factor', 'Effect, points', '95% range'], rows.map(function (r) { return [r.k, sg(r.b), sg(r.lo) + ' to ' + sg(r.hi)]; }), [1, 2]);
+    text(s, L, top + plotH + 40, narrow ? 'Share of sales · volume, low to high →' : 'Share of external sales under each tenth · products ranked by units sold, lowest to highest →', 'vz-t vz-t-muted');
+    table(fig, ['Volume tenth (1 = lowest)', 'Median unit price', 'Share of external sales'], rows.map(function (r) { return [String(r.d), usd(r.p), pc(r.share)]; }), [0, 1, 2]);
   }
 
-  var RENDER = { classes: classes, light: light, districts: districts, season: season, credits: credits, channels: channels, price: price, freq: freq, families: families, range: range, breadth: breadth, fulfil: fulfil, discipline: discipline, value: value, ordersize: ordersize, pricegap: pricegap, drivers: drivers };
+  /* ── 7. Credits by type ── */
+  var CREDIT_SUB = { CRR: 'Stock comes back', CRD: 'No goods returned', CPR: 'Project stock comes back', OTHER: 'Smaller codes, e.g. damaged goods' };
+  function credits(fig, host) {
+    var rows = DATA.credits, tot = DATA.credits_year_exact;
+    hbars(host, {
+      rows: rows, label: 'Credits to external customers, AUD a year: ' + rows.map(function (r) { return r.k.toLowerCase() + ' ' + m2(r.v); }).join(', '), barH: 14,
+      name: function (r) { return r.k; }, sub: function (r) { return CREDIT_SUB[r.code] || ''; },
+      val: function (r) { return r.v; }, fmt: m2, max: 4.5,
+      ink: function (r) { return r.code === 'CRD'; }, stackBelow: 420,
+      ticks: [0, 1, 2, 3, 4], ticksNarrow: [0, 2, 4],
+      tick: function (t) { return t === 0 ? '$0' : '$' + t + 'M'; },
+      tip: function (r) { return [m2(r.v) + ' a year', r.k + ' · ' + (CREDIT_SUB[r.code] || '') + ' · ' + pc(r.v / tot * 100, 0) + ' of all credits']; }
+    });
+    table(fig, ['Credit type', 'What happens', 'AUD a year', 'Share of credits'], rows.map(function (r) {
+      return [r.k, CREDIT_SUB[r.code] || '', m2(r.v), pc(r.v / tot * 100, 0)];
+    }).concat([['All credits', '', m2(tot), '100%']]), [2, 3]);
+  }
+
+  /* ── 8. Gross margin by district (dot plot, top ten by sales) ── */
+  function districts(fig, host) {
+    var all = DATA.districts.slice().sort(function (a, b) { return b.sales - a.sales; });
+    var big = ['Sydney', 'Melbourne', 'Brisbane', 'Perth'], em = extMargin();
+    var rows = all.slice(0, 10).map(function (r) {
+      return { name: r.k, v: r.gm, sales: r.sales, ink: big.indexOf(r.k) > -1, tip: [pc(r.gm) + ' gross margin', r.k + ' · ' + m1(r.sales) + ' a year · credits ' + pc(r.credit) + ' of sales'] };
+    });
+    dots(host, {
+      rows: rows, min: 38, max: 48, ticks: [38, 40, 42, 44, 46, 48], ticksNarrow: [38, 43, 48],
+      tick: function (t) { return t + '%'; },
+      ref: em === null ? null : { v: em, label: 'All external: ' + pc(em) },
+      right: function (r) { return m1(r.sales); }, rightHead: 'Sales a year',
+      label: 'Gross margin by district, top ten by sales: ' + rows.map(function (r) { return r.name + ' ' + pc(r.v); }).join(', ')
+    });
+    table(fig, ['District', 'Gross margin', 'Sales a year (AUD)', 'Credits, % of sales'], all.map(function (r) {
+      return [r.k, pc(r.gm), m1(r.sales), pc(r.credit)];
+    }), [1, 2, 3]);
+  }
+
+  var RENDER = { months: months, margins: margins, mix: mix, where: where, freq: freq, price: price, credits: credits, districts: districts };
   var figs = Array.prototype.slice.call(document.querySelectorAll('figure[data-chart]'));
   function drawAll(force) {
     figs.forEach(function (fig) {
